@@ -1,0 +1,20 @@
+מקורות מאוצריא · תוסף לרושם
+
+Powered by the technologies that drive Zayit — https://zayitapp.com/
+
+זכויות יוצרים © 2026 רושם.
+התוסף הוא תוכנה חופשית. מותר להפיץ ולשנות אותו לפי תנאי הרישיון GNU AGPL גרסה 3
+עם התנאים הנוספים שבראשו (סעיף 7). הנוסח המלא נמצא בקובץ LICENSE (בהתקנה: LICENSE.txt).
+התוסף מופץ ללא כל אחריות, במידה שהחוק מתיר.
+
+קוד המקור המלא של כל גרסה: https://github.com/yya-star/roshem-otzaria
+
+קוד שמקורו בפרויקט אחר
+----------------------
+helper/refkey.go הוא תרגום ל־Go של RefKey.kt מתוך SeforimLibrary, עם התאמות (2026).
+helper/testdata/refkey.json כולל דוגמאות בדיקה לאותו מפתח.
+Copyright (C) 2025 Elie Gambache and the SeforimLibrary contributors.
+https://github.com/Otzaria/SeforimLibrary (GNU AGPL v3 with additional terms under section 7)
+
+הספריות שנכללות ב־helper.exe ורישיונותיהן מפורטים בקובץ THIRD-PARTY.txt שבהתקנה.
+התוסף אינו מוצר רשמי של אוצריא או של Zayit. ספרי אוצריא אינם כלולים בו.

@@ -1,0 +1,64 @@
+=== RUN   TestCatalogAndSearch
+--- PASS: TestCatalogAndSearch (0.00s)
+=== RUN   TestRefKeyAndGem
+--- PASS: TestRefKeyAndGem (0.00s)
+=== RUN   TestTokenizeUTF16
+--- PASS: TestTokenizeUTF16 (0.00s)
+=== RUN   TestWithOtzaria
+    helper_test.go:51: אין מאגר של אוצריא במחשב
+--- SKIP: TestWithOtzaria (0.00s)
+=== RUN   TestMandatoryLiterals
+    literals_test.go:27: literal alternatives 1183
+--- PASS: TestMandatoryLiterals (0.00s)
+=== RUN   TestMergedReader
+--- PASS: TestMergedReader (0.01s)
+=== RUN   TestSectionBoundary
+--- PASS: TestSectionBoundary (0.00s)
+=== RUN   TestPrintedWithoutIndex
+--- PASS: TestPrintedWithoutIndex (0.00s)
+=== RUN   TestOfflineDetection
+--- PASS: TestOfflineDetection (0.00s)
+=== RUN   TestContextAndUniqueLinks
+--- PASS: TestContextAndUniqueLinks (0.01s)
+=== RUN   TestIndependentScans
+--- PASS: TestIndependentScans (0.01s)
+PASS
+ok  	otzaria	0.050s
+18 checks passed
+PASS bounded UTF-16 context and invalid offsets
+PASS ProseMirror selection, preservation of selected words and brackets, read-only guard, menu commands, resize and teardown
+PASS stable body and nested keys, shifted positions, atomic mark groups, safe structural fallback
+PASS ProseMirror body, series, nested notes, UTF-16 positions, jump, stale snapshot and note guards
+PASS balanced by default, advanced verification on mark activation
+PASS printed fallback including index zero and refusal of duplicate matches
+PASS late printed result cannot replace a newer search
+PASS catalogue, selection, 14 sequential queries and sanitization
+PASS note context, escaping and contextual filter
+PASS economy, explicit deep scan, advanced incremental update, empty patch, fallback and separate duplicate origins
+PASS current pagination, stale full scan discarded, old marks invalidated
+PASS form submissions without clearing, missing amud, contextual ibid
+PASS bidirectional selection, note routing, focus, pins, race, cursor, refresh, incremental scan, config rollback
+PASS reading mode, next, previous, changing destination, Escape
+PASS optional double-click, whole segment, one edit, note routing, reference only, unpointed text, commentary, headings and vanished note destination
+PASS sequential searches, resume, preview, commentary return and automatic lookup after connecting
+PASS settings UI, manual scan without marks, legacy opt-out and saved mode
+PASS HeadlessChrome/140.0.7339.0 manual search, context, review, comments, restored bookmark after ID change, selection, citation guard, six widths, offline mode
+PASS unchanged database plain
+PASS balanced by default, advanced verification on mark activation
+PASS printed fallback including index zero and refusal of duplicate matches
+PASS late printed result cannot replace a newer search
+PASS catalogue, selection, 14 sequential queries and sanitization
+PASS note context, escaping and contextual filter
+PASS economy, explicit deep scan, advanced incremental update, empty patch, fallback and separate duplicate origins
+PASS current pagination, stale full scan discarded, old marks invalidated
+PASS form submissions without clearing, missing amud, contextual ibid
+PASS bidirectional selection, note routing, focus, pins, race, cursor, refresh, incremental scan, config rollback
+PASS reading mode, next, previous, changing destination, Escape
+PASS optional double-click, whole segment, one edit, note routing, reference only, unpointed text, commentary, headings and vanished note destination
+PASS sequential searches, resume, preview, commentary return and automatic lookup after connecting
+PASS settings UI, manual scan without marks, legacy opt-out and saved mode
+PASS HeadlessChrome/140.0.7339.0 manual search, context, review, comments, restored bookmark after ID change, selection, citation guard, six widths, offline mode
+PASS unchanged database אוצריא עם רווחים
+
+PASS demo, font size, routing, scan and draft reset
+Setup SHA256 880b45a47ff37366caed12f7393931c5b69e9cb1773df1e972cc48ef7b1332a6

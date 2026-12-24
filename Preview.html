@@ -1,0 +1,3120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>רושם · מקורות מאוצריא 0.8</title>
+    <style>
+      :root {
+  --ink: #172e49;
+  --blue: #1556ae;
+  --soft: #eef5ff;
+  --edge: #d8e1ed;
+  --dim: #576b82;
+  --size: 18px;
+  color: var(--ink);
+  background: white;
+  font:
+    14px 'Segoe UI',
+    Arial,
+    sans-serif;
+  line-height: 1.45;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+.pane {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+header,
+footer {
+  padding: 4px 8px;
+  flex: none;
+  background: white;
+}
+header {
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--edge);
+}
+main {
+  flex: auto;
+  min-height: 80px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+section {
+  padding: 4px 8px 12px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: white;
+  padding: 5px 8px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.35;
+}
+button:hover {
+  background: var(--soft);
+  color: var(--blue);
+  border-color: #8eb3e6;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #3276ce;
+  outline-offset: 1px;
+}
+input:focus {
+  border-color: var(--blue);
+}
+.row,
+.check {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.row + .row {
+  margin-top: 6px;
+}
+header {
+  padding: 5px 7px 0;
+}
+.top {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+#find {
+  margin: 0;
+  flex-wrap: nowrap;
+  gap: 0;
+  border: 1px solid #c3d1e3;
+  background: #f7fafd;
+  border-radius: 7px;
+}
+#find:focus-within {
+  border-color: var(--blue);
+  background: white;
+  box-shadow: 0 0 0 1px var(--blue);
+}
+#find input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 4px 7px;
+  height: 28px;
+  font-size: 13px;
+}
+.startSearch,
+#opts,
+#here {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  height: 28px;
+  width: 28px;
+  flex: none;
+  color: var(--blue);
+  background: transparent;
+}
+#here {
+  width: auto;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--soft);
+}
+#opts {
+  color: var(--dim);
+}
+#opts.active,
+#opts:hover,
+.startSearch:hover {
+  color: var(--blue);
+  background: var(--soft);
+}
+.top svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+header .row + nav.row {
+  gap: 0;
+  flex-wrap: nowrap;
+  margin-top: 1px;
+}
+nav button {
+  border: 0;
+  color: var(--dim);
+  padding: 3px 7px;
+  font-size: 13px;
+  height: 28px;
+  border-radius: 0;
+  white-space: nowrap;
+}
+nav button.active {
+  color: var(--blue);
+  font-weight: 700;
+  box-shadow: inset 0 -2px var(--blue);
+}
+.typeTools {
+  display: flex;
+  gap: 0;
+  margin-inline-start: auto;
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: 3px;
+}
+.typeTools button {
+  height: 21px;
+  min-width: 25px;
+  padding: 0 4px;
+  direction: rtl;
+  font-weight: 600;
+}
+#badge {
+  color: #994908;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+#badge.ok {
+  color: var(--blue);
+}
+#badge:before {
+  content: '● ';
+  font-size: 10px;
+}
+button.primary,
+button.activeChip {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.primary:hover {
+  color: white;
+  background: #104486;
+}
+h2 {
+  font-size: 16px;
+  margin: 8px 0;
+}
+p,
+.hint {
+  color: var(--dim);
+  margin: 8px 0;
+}
+small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+.error {
+  color: #9f2f32;
+}
+.item {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  padding: 9px 5px;
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.item.here {
+  font-weight: 700;
+  background: var(--soft);
+}
+.row > .item {
+  flex: 1;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex-wrap: nowrap;
+  gap: 3px;
+  background: white;
+  border-bottom: 1px solid var(--edge);
+  height: 33px;
+  padding-block: 3px;
+}
+#read:has(.bar) {
+  padding: 0 6px 8px;
+}
+.bar button,
+.comm-sel {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 26px;
+  padding: 0 4px;
+  font-size: 13px;
+  border-color: transparent;
+}
+.bar button:first-child,
+.bar button:nth-child(3) {
+  font-size: 21px;
+  color: var(--dim);
+  line-height: 1;
+  direction: ltr;
+}
+.bar button:disabled {
+  opacity: 0.3;
+}
+.bar .title {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 4px;
+  padding-inline: 1px;
+  text-align: start;
+}
+.bar .title::after {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1.5px solid var(--blue);
+  border-bottom: 1.5px solid var(--blue);
+  transform: rotate(-45deg);
+  margin-bottom: 3px;
+}
+.bar strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.bar .comm-sel {
+  display: block;
+  flex: 0 1 28%;
+  min-width: 78px;
+  max-width: 160px;
+  background: var(--soft);
+  color: var(--blue);
+  font-weight: 600;
+  padding: 0 3px;
+}
+.bar #pin {
+  font-size: 19px;
+  color: #906017;
+  line-height: 1;
+}
+.bar .reading {
+  color: var(--blue);
+  border-color: var(--edge);
+  font-size: 12px;
+  font-weight: 600;
+  padding-inline: 6px;
+}
+.reading[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.lines {
+  font:
+    var(--size) / 1.47 David,
+    'Times New Roman',
+    serif;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.lines article {
+  padding: 4px 6px;
+  margin: 0;
+  cursor: text;
+  white-space: pre-wrap;
+  border-inline-start: 3px solid transparent;
+}
+.lines article + article {
+  border-top: 1px solid #e6ecf4;
+}
+.lines article:hover {
+  background: #f6f9fd;
+}
+.lines article.focus {
+  background: var(--soft);
+  border-inline-start-color: #286ac1;
+}
+.lines article > small {
+  font:
+    600 12px 'Segoe UI',
+    Arial,
+    sans-serif;
+  color: var(--blue);
+  user-select: none;
+  unicode-bidi: isolate;
+}
+.lines .inlineRef > small {
+  display: inline;
+  margin-inline-end: 7px;
+  vertical-align: 1px;
+}
+.inlineRef .content {
+  display: inline;
+}
+/* Small print inside the source is part of its text */
+.content small {
+  display: inline;
+  font-size: 0.88em;
+  color: inherit;
+}
+.lines h1,
+.lines h2,
+.lines h3,
+.lines h4 {
+  font-size: 1em;
+  margin: 0;
+}
+.lbl {
+  font-size: 0.7em;
+  color: var(--blue);
+  user-select: none;
+}
+footer {
+  border-top: 1px solid var(--edge);
+}
+.summary,
+.acts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+.summary {
+  min-height: 22px;
+  justify-content: space-between;
+}
+.summary .check {
+  flex: none;
+  white-space: nowrap;
+  margin: 0;
+  cursor: pointer;
+  font-size: 12px;
+}
+.acts button {
+  padding: 3px 8px;
+  font-size: 13px;
+  height: 28px;
+  white-space: nowrap;
+  flex: none;
+  font-weight: 600;
+}
+#how,
+#where {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+}
+#how {
+  flex-grow: 1.38;
+}
+#howText,
+#whereText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#where.note,
+.acts button[aria-expanded='true'] {
+  background: var(--soft);
+  color: var(--blue);
+  border-color: #b5ceed;
+}
+.up {
+  flex: none;
+  align-self: center;
+  border: 4px solid transparent;
+  border-top-width: 0;
+  border-bottom-color: var(--dim);
+}
+#copy {
+  color: var(--blue);
+  border-color: #b5ceed;
+}
+footer {
+  position: relative;
+}
+#choice {
+  position: absolute;
+  inset: auto 8px 100%;
+  padding: 8px 10px 10px;
+  background: white;
+  border: 1px solid #8eb3e6;
+  border-radius: 8px;
+  box-shadow: 0 -4px 16px #243b5726;
+  z-index: 3;
+  max-height: 60vh;
+  overflow: auto;
+}
+#choice strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chips .on {
+  color: var(--blue);
+  background: var(--soft);
+  border-color: var(--blue);
+  font-weight: 700;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#dest,
+#format {
+  font-size: 13px;
+}
+.check {
+  font-size: 13px;
+  gap: 2px;
+}
+input[type='checkbox'] {
+  accent-color: var(--blue);
+}
+#toast {
+  position: fixed;
+  bottom: 44px;
+  max-width: 94%;
+  left: 3%;
+  background: #183859;
+  color: white;
+  border-radius: 7px;
+  padding: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+#settings label {
+  margin: 12px 0 5px;
+}
+#settings .row {
+  margin: 15px 0;
+}
+#docFilter,
+#db {
+  width: 100%;
+  margin-top: 7px;
+}
+#filter {
+  min-width: 90px;
+}
+#results {
+  margin-top: 8px;
+}
+#status {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 340px) {
+  .top {
+    gap: 3px;
+  }
+  #here {
+    padding-inline: 5px;
+  }
+  nav button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .bar,
+  .acts {
+    gap: 2px;
+  }
+  .bar button {
+    min-width: 18px;
+    padding-inline: 2px;
+  }
+  .bar strong {
+    font-size: 13px;
+  }
+  .bar .comm-sel {
+    min-width: 69px;
+    font-size: 12px;
+    padding: 0;
+  }
+  .acts button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  header,
+  section,
+  footer {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 295px) {
+  #here svg {
+    display: none;
+  }
+  #here,
+  #find input {
+    font-size: 12px;
+  }
+  nav button {
+    padding-inline: 3px;
+  }
+  .typeTools button {
+    min-width: 21px;
+    padding: 0 2px;
+  }
+  .bar .reading {
+    padding-inline: 3px;
+  }
+  .bar strong {
+    font-size: 12px;
+  }
+  .bar .title::after {
+    display: none;
+  }
+  .bar button:first-child,
+  .bar button:nth-child(3) {
+    min-width: 15px;
+    padding-inline: 0;
+  }
+  .bar #pin {
+    min-width: 17px;
+    padding-inline: 0;
+  }
+  .acts button {
+    padding-inline: 3px;
+  }
+}
+.preview {
+  flex-basis: 100%;
+  padding: 6px 9px;
+  background: var(--soft);
+  border-radius: 5px;
+  font-size: 14px;
+}
+.item.pending,
+.notice {
+  color: #804007;
+  background: #fff5df;
+  border-inline-start: 3px solid #cc8216;
+  padding: 7px 9px;
+}
+.notice {
+  font-size: 13px;
+  margin: 4px 0 8px;
+  border-radius: 5px;
+}
+#review,
+#every {
+  font-size: 12px;
+  margin-top: 6px;
+}
+#details,
+#status {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#pick {
+  margin: 5px 0;
+}
+#actions select {
+  max-width: 100%;
+}
+#read article {
+  scroll-margin-top: 42px;
+}
+
+.quick-option {
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 9px;
+  margin-bottom: 13px;
+}
+#settings .quick-option label {
+  margin: 0 0 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#mode {
+  width: 100%;
+  margin: 6px 0;
+  font-weight: 600;
+  color: var(--blue);
+}
+#modeInfo,
+#scanInfo {
+  margin: 4px 0 7px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+#hits .surrounding {
+  margin-top: 4px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: #45576d;
+  white-space: normal;
+  unicode-bidi: isolate;
+}
+#hits .surrounding mark {
+  background: #dbeaff;
+  color: #153f76;
+  font-weight: 600;
+  border-radius: 3px;
+}
+#hits .pending mark {
+  background: #ffe0a5;
+  color: #6d3800;
+}
+#reviewQuote {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--blue);
+  border: none;
+  text-align: start;
+}
+#part,
+.indicator {
+  flex: none;
+  color: var(--dim);
+}
+#part:empty {
+  display: none;
+}
+#citation {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: auto;
+  font-weight: 600;
+}
+#excerpt {
+  max-height: min(23vh, 160px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font:
+    17px/1.45 David,
+    serif;
+  background: var(--soft);
+  border-inline-start: 3px solid var(--blue);
+  padding: 5px 8px;
+  margin: 4px 0;
+}
+#backSource,
+.resume {
+  color: var(--blue);
+  background: var(--soft);
+  font-weight: 600;
+}
+.comm:not(:empty) {
+  border-top: 2px solid var(--edge);
+  margin-block: 6px;
+  padding-block: 8px;
+  scroll-margin-top: 48px;
+}
+.comm strong,
+#dbError,
+#details,
+#status {
+  overflow-wrap: anywhere;
+}
+#dbError {
+  color: #912b12;
+  background: #fff2ee;
+  padding: 7px;
+}
+#connectionHint {
+  color: var(--blue);
+}
+footer {
+  padding-block: 1px 4px;
+}
+#reviewQuote {
+  width: auto;
+  min-width: 0;
+  flex: auto;
+}
+.indicator {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#choice {
+  display: flex;
+  flex-direction: column;
+}
+#choice.destFirst strong:nth-of-type(2),
+#choice.destFirst [data-for='dest'] {
+  order: -1;
+}
+#choice button {
+  font-size: 13px;
+}
+#reading:hover {
+  border-color: var(--blue);
+}
+#read .notice {
+  padding: 4px 7px;
+  margin: 3px 0;
+  font-size: 12px;
+}
+#read h2 {
+  color: var(--ink);
+}
+.magnifier {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.7px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  margin: 0 3px 1px 0;
+  vertical-align: middle;
+}
+.magnifier::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  right: -5px;
+  bottom: -2px;
+  transform: rotate(45deg);
+}
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: block;
+        background: #edf3f9;
+        color: #183251;
+        font:
+          15px/1.55 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      .layout {
+        max-width: 1180px;
+        padding: 22px;
+        display: grid;
+        grid-template-columns: 1fr minmax(346px, 38%);
+        gap: 18px;
+        margin: auto;
+        height: 100dvh;
+        min-height: 590px;
+      }
+      .pane,
+      .desk {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 14px #243b5710;
+        border: 1px solid #cfdeee;
+      }
+      .pane {
+        position: relative;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .pane #toast {
+        position: absolute;
+        bottom: 62px;
+      }
+      .desk {
+        padding: clamp(16px, 3vw, 38px);
+        overflow: auto;
+      }
+      .demoTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .demoTop b {
+        font-weight: 600;
+        color: #1556ae;
+        letter-spacing: 0.3px;
+      }
+      .demoTop span {
+        font-size: 13px;
+        color: #576b82;
+      }
+      .desk h1 {
+        font-size: clamp(24px, 2.3vw, 34px);
+        line-height: 1.25;
+        margin: 22px 0 7px;
+        letter-spacing: -0.7px;
+      }
+      .desk p {
+        margin: 0 0 16px;
+        color: #456080;
+      }
+      .desk h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      #choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      #choices button {
+        color: #1556ae;
+        padding: 5px 13px;
+        background: #eff6ff;
+        font-size: 14px;
+        border-color: #d2e1ef;
+      }
+      #choices button:hover {
+        border-color: var(--blue);
+      }
+      .paperTop {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 1px solid var(--edge);
+        padding: 14px 0 9px;
+      }
+      .paperTop button {
+        padding: 2px 6px;
+        font-size: 12px;
+      }
+      .desk textarea {
+        width: 100%;
+        min-height: 156px;
+        flex: auto;
+        border: 1px solid #cfdeee;
+        border-radius: 6px;
+        font:
+          20px/1.68 David,
+          'Times New Roman',
+          serif;
+        padding: 15px;
+        color: #183251;
+        resize: none;
+        background: #fdfdfb;
+      }
+      .desk .tip {
+        margin: 14px 0 0;
+        font-size: 14px;
+      }
+      .tip b {
+        color: #104486;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          min-height: 0;
+          height: auto;
+          padding: 8px;
+        }
+        .pane {
+          order: -1;
+          height: 68dvh;
+          min-height: 400px;
+        }
+        .desk {
+          overflow: visible;
+        }
+        .desk h1 {
+          margin-top: 10px;
+        }
+        .desk textarea {
+          min-height: 205px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="desk">
+        <div class="demoTop"><b>רושם · מקורות מאוצריא</b><span>הדגמה מקומית · 0.8</span></div>
+        <h1>מהמקור אל החיבור</h1>
+        <p>
+          בחרו קטע בחלונית או סמנו בו כמה מילים. לחצו על ״הוספה״ כדי לראות את הציטוט בטיוטה. אפשר לעבור בין שלוש
+          דוגמאות.
+        </p>
+        <div id="choices"></div>
+        <div class="paperTop">
+          <h2>טיוטה להתנסות</h2>
+          <button id="resetDraft">איפוס הטיוטה</button>
+        </div>
+        <textarea id="draft" aria-label="טיוטה להתנסות" spellcheck="false">
+בפתיחת החיבור נזכר שבת כג. בהמשך נבדוק את ההפניה עירובין כד. ונחזור למקור הראשון.
+
+בסיום נזכר שוב שבת כג. לצד ההפניה יוד כג.
+
+כאן יופיע הציטוט שבחרתם. </textarea>
+        <p class="tip">
+          <b>קריאה</b> מרחיבה את שטח העיון. לחצו על ״חזרה״ או על Esc כדי לשוב לחיפוש. בחרו ״לסמן״ כדי לשנות את היעד
+          לביאור.
+        </p>
+        <p class="tip">הטקסטים מלאכותיים. ההדגמה פועלת ללא חיבור למאגר או לעורך, והשינויים נמחקים בסגירה.</p>
+      </div>
+      <div class="pane">
+    <header>
+      <div class="row top">
+        <form id="find" class="row grow">
+          <input
+            class="grow"
+            type="search"
+            id="q"
+            autocomplete="off"
+            maxlength="2500"
+            placeholder="ספר או מראה מקום"
+            aria-label="חיפוש ספר או מראה מקום"
+          />
+          <button class="startSearch" title="חיפוש · Enter" aria-label="חיפוש"><span class="magnifier"></span></button>
+        </form>
+        <button id="here" title="פתיחת המקור שליד הסמן בחיבור · Ctrl+Alt+O">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+            <circle cx="12" cy="12" r="1" /></svg
+          >מהסמן
+        </button>
+        <button id="opts" title="הגדרות וחיבור לאוצריא" aria-label="הגדרות וחיבור לאוצריא">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h3m5 0h10M3 12h11m5 0h2M3 18h3m5 0h10" />
+            <circle cx="8.5" cy="6" r="2.4" />
+            <circle cx="16.5" cy="12" r="2.4" />
+            <circle cx="8.5" cy="18" r="2.4" />
+          </svg>
+        </button>
+      </div>
+      <nav class="row" aria-label="חלונית מקורות">
+        <button data-tab="read">עיון</button>
+        <button data-tab="books">ספרים</button>
+        <button data-tab="doc" title="מראי מקומות בחיבור">בחיבור</button>
+        <button data-tab="pins">שמורים</button>
+        <div class="typeTools" role="group" aria-label="גודל הכתב">
+          <button id="smaller" title="הקטנת הכתב" aria-label="הקטנת הכתב">א−</button>
+          <button id="larger" title="הגדלת הכתב" aria-label="הגדלת הכתב">א+</button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="read"></section>
+      <section id="books" hidden>
+        <div class="row">
+          <button id="catalog">כל הספרים</button
+          ><input id="filter" class="grow" type="search" placeholder="סינון לפי שם" aria-label="סינון" />
+        </div>
+        <div id="results"></div>
+      </section>
+      <section id="doc" hidden>
+        <div class="row"><strong class="grow" id="count"></strong><button id="scan">סריקה מלאה</button></div>
+        <small id="scanInfo" role="status"></small>
+        <input type="search" id="docFilter" placeholder="סינון לפי הפניה או מילים מהחיבור" aria-label="סינון הפניות" />
+        <div class="row"><button id="review">רק הפניות לבדיקה</button><button id="every">הכול</button></div>
+        <div id="hits"></div>
+      </section>
+      <section id="pins" hidden>
+        <h2>מקורות שמורים</h2>
+        <div id="saved"></div>
+        <h2>נפתחו לאחרונה</h2>
+        <button id="forget">ניקוי הרשימה</button>
+        <div id="recent"></div>
+      </section>
+      <section id="settings" hidden>
+        <div class="row">
+          <h2 class="grow">הגדרות מקורות</h2>
+          <button id="backRead">חזרה לעיון</button>
+        </div>
+        <button id="badge" title="פרטי החיבור">בודק חיבור…</button>
+        <div class="quick-option">
+          <label for="mode">זיהוי מראי מקומות בזמן הכתיבה</label>
+          <select id="mode" aria-describedby="modeInfo">
+            <option value="eco">חסכוני · ידני בלבד</option>
+            <option value="balanced" selected>מאוזן · ברירת המחדל</option>
+            <option value="advanced">מתקדם · זיהוי מלא</option>
+          </select>
+          <small id="modeInfo"></small>
+          <small>המצב נשמר מיד. החיפוש הידני והכפתור ״סריקה מלאה״ משתמשים תמיד בזיהוי המתקדם.</small>
+        </div>
+        <div class="quick-option">
+          <label class="check"
+            ><input type="checkbox" id="quickInsert" aria-describedby="quickInfo" />הוספת מקטע בלחיצה כפולה</label
+          >
+          <small id="quickInfo"
+            >לחיצה כפולה על מקטע במקור או בפירוש תוסיף את כולו לפי סוג הציטוט והיעד שנבחרו. השינוי נשמר מיד.</small
+          >
+        </div>
+        <h2>ספריית אוצריא</h2>
+        <label for="db">קובץ seforim.db או תיקיית אוצריא</label> <button id="pick">בחירת קובץ במחשב</button
+        ><input id="db" dir="ltr" placeholder="זיהוי אוטומטי" />
+        <small>אפשר להדביק נתיב מסייר הקבצים וללחוץ Enter. אם הבדיקה נכשלת החיבור הקודם נשמר.</small>
+        <p id="dbError" role="alert" hidden></p>
+
+        <label class="check"><input type="checkbox" id="history" />שמירת 20 המקורות האחרונים במחשב</label>
+        <label class="check"><input type="checkbox" id="vowels" />הצגת ניקוד במקור (משתנה מיד)</label>
+        <div class="row">
+          <button id="save" class="primary">שמירה ובדיקת חיבור</button><button id="auto">זיהוי אוטומטי</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p id="details" class="hint"></p>
+        <h2>אודות התוסף</h2>
+        <p class="hint">רושם · מקורות מאוצריא 0.8 · © 2026 רושם</p>
+        <p class="hint" id="credit" dir="ltr">Powered by the technologies that drive Zayit — https://zayitapp.com/</p>
+        <p class="hint">
+          תוכנה חופשית ברישיון GNU AGPL 3 עם תנאים נוספים, ללא אחריות. הרישיון המלא נמצא בקובץ LICENSE.txt שבתיקיית
+          התוסף, וקוד המקור בכתובת <bdi dir="ltr">github.com/yya-star/roshem-otzaria</bdi>.
+        </p>
+      </section>
+    </main>
+    <footer hidden id="actions">
+      <div class="summary">
+        <button id="reviewQuote" aria-expanded="false" aria-controls="excerpt" title="בדיקת הציטוט לפני הוספה">
+          <span id="part"></span><span id="citation" role="status"></span><span class="indicator">תצוגה</span>
+        </button>
+        <label class="check" title="העתקה והוספה בלי ניקוד וטעמים"><input id="plain" type="checkbox" />בלי ניקוד</label>
+      </div>
+      <div id="excerpt" hidden tabindex="0" aria-label="נוסח להוספה"></div>
+      <div id="choice" hidden>
+        <strong>מה לצטט</strong>
+        <div class="chips" data-for="format"></div>
+        <strong>לאן להוסיף</strong>
+        <div class="chips" data-for="dest"></div>
+      </div>
+      <select id="format" hidden>
+        <option value="both">ציטוט ומקור</option>
+        <option value="text">ציטוט בלבד</option>
+        <option value="ref">מראה מקום בלבד</option>
+      </select>
+      <select id="dest" hidden>
+        <option value="">במקום הסמן</option>
+      </select>
+      <div class="row acts">
+        <button id="how" aria-expanded="false" aria-controls="choice" title="בחירת סוג הציטוט">
+          <span id="howText"></span><span class="up" aria-hidden="true"></span>
+        </button>
+        <button id="where" aria-expanded="false" aria-controls="choice" title="יעד ההוספה">
+          <span id="whereText">לסמן</span><span class="up" aria-hidden="true"></span>
+        </button>
+        <button id="copy" disabled>העתקה</button>
+        <button id="insert" class="primary" disabled>הוספה</button>
+      </div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    </div>
+    </div>
+    <script>
+// Runs only inside the development preview, never in the installer.
+const examples = ['שבת כג.', 'עירובין כד.', 'יוד כג']
+const titles = ['שבת', 'עירובין', 'שולחן ערוך, יורה דעה', 'פירוש לדוגמה']
+const prefs = {},
+  handlers = {}
+const draft = document.getElementById('draft')
+function inspectSample({ text, key }) {
+  const refs = []
+  for (const [i, label] of examples.entries()) {
+    for (const m of text.matchAll(new RegExp(label.replace('.', '[.]'), 'g')))
+      refs.push({ label, ref: label, start: m.index, end: m.index + label.length, book: i + 1, line: 1 })
+  }
+  refs.sort((a, b) => a.start - b.start)
+  return { key, refs }
+}
+function exampleBook(book, focus = 1) {
+  const title = titles[book - 1]
+  return {
+    book,
+    title,
+    focus,
+    heading: 'דוגמה',
+    lines: [
+      {
+        index: 1,
+        ref: examples[book - 1] || title,
+        html:
+          book === 4 ? 'פירוש מלאכותי לבדיקת הממשק בלבד.' : 'שורת המחשה לבדיקת בחירה, שמירה והעתקה. אין כאן ציטוט מספר.'
+      },
+      {
+        index: 2,
+        ref: (examples[book - 1] || title) + ' · מקטע 2',
+        html: 'מקטע שני להדגמה. אפשר לבחור אותו בנפרד ולשלוח אותו ישירות לטיוטה.'
+      },
+      {
+        index: 3,
+        ref: (examples[book - 1] || title) + ' · מקטע 3',
+        html: 'מקטע שלישי להדגמה. אפשר לשנות את היעד לביאור ולנסות שוב.'
+      },
+      ...[
+        'החלונית מציגה את מראה המקום בראש הקטע. אפשר לבחור קטע אחד או לסמן רצף מילים מכמה קטעים סמוכים.',
+        'את גודל האותיות אפשר לשנות בעזרת הכפתורים שבשורת הלשוניות.',
+        'מראה המקום נשאר גלוי בתחתית החלונית. לחיצה עליו מציגה את הנוסח שיישלח לטיוטה.',
+        'לחיצה על הכוכב שומרת את המיקום בלשונית שמורים. אפשר לחזור אליו גם אחרי חיפוש אחר.',
+        'בלשונית בחיבור תמצאו את כל ההפניות המוכרות שבטיוטה. לצד כל הפניה מוצגות מילים מההקשר שלה.',
+        'נסו לבחור את האפשרות מראה מקום בלבד ולהוסיף אותה בסוף הטיוטה.'
+      ].map((html, i) => ({ index: i + 4, ref: (examples[book - 1] || title) + ' · מקטע ' + (i + 4), html }))
+    ],
+    commentary: book === 4 ? [] : [{ book: 4, title: titles[3], count: 1 }]
+  }
+}
+async function demoCall(action, q) {
+  switch (action) {
+    case 'config':
+      return true
+    case 'status':
+      return { db: 'הדגמת ממשק', books: 4, manual: false, indexed: true, contents: true, links: true }
+    case 'printed':
+      return {}
+    case 'scan':
+    case 'inspect':
+      return q.paras.map(inspectSample)
+    case 'catalog': {
+      const items = titles.map((title, i) => ({ title, book: i + 1 })).filter(item => item.title.includes(q.query))
+      return { items, total: items.length }
+    }
+    case 'toc':
+      return { items: [{ title: 'דוגמה', book: q.book, line: 1 }], total: 1 }
+    case 'open':
+      return exampleBook(q.book, q.line || 1)
+    case 'comments':
+      return { items: [{ ...exampleBook(4).lines[0], book: 4, title: titles[3] }] }
+    case 'restore':
+      return { book: titles.indexOf(q.title) + 1, line: Number(q.ref.match(/מקטע (\d+)$/)?.[1] || 1) }
+    case 'pick':
+      throw Error('בחירת מאגר זמינה בתוסף המותקן.')
+  }
+}
+function insertSample(text) {
+  draft.setRangeText(' ' + text, draft.selectionEnd, draft.selectionEnd, 'end')
+  handlers.change({ all: true })
+}
+window.ktavya = {
+  settings: {
+    async get(k) {
+      return prefs[k]
+    },
+    async set(k, v) {
+      prefs[k] = v
+    }
+  },
+  helper: { call: demoCall },
+  marks: { async set() {}, async clear() {} },
+  on: (k, f) => (handlers[k] = f),
+  ui: { openPane() {} },
+  doc: {
+    async selectedText() {
+      return draft.value.slice(draft.selectionStart, draft.selectionEnd)
+    },
+    async systems() {
+      return [{ id: 'demo', name: 'דוגמה' }]
+    },
+    async paragraphs() {
+      return [{ key: 'p', text: draft.value }]
+    },
+    async paragraph() {
+      return draft.value
+    },
+    async cursor() {
+      return { para: 'p', offset: draft.selectionEnd }
+    },
+    async goto(key, at) {
+      draft.focus()
+      draft.setSelectionRange(at, at)
+    }
+  },
+  edit: {
+    async insertAfterSelection(s) {
+      insertSample(s)
+    },
+    async insertText(s) {
+      insertSample(s)
+    },
+    async insertNote(id, s) {
+      insertSample('[' + s + ']')
+    }
+  }
+}
+draft.setSelectionRange(draft.value.length, draft.value.length)
+draft.oninput = () => handlers.change?.({ all: true })
+for (const example of examples) {
+  const button = document.createElement('button')
+  button.textContent = example
+  button.onclick = () => search(example)
+  document.getElementById('choices').append(button, ' ')
+}
+
+document.getElementById('resetDraft').onclick = () => {
+  draft.value = draft.defaultValue
+  draft.setSelectionRange(draft.value.length, draft.value.length)
+  handlers.change?.({ all: true })
+}
+
+</script>
+<script>
+// ניקוי ה־HTML של המאגר לפני הצגה: רק תגיות טקסט, בלי מאפיינים (חוץ מסימני המפרשים), בלי סקריפטים
+const ALLOWED = new Set([
+  'B',
+  'STRONG',
+  'I',
+  'EM',
+  'U',
+  'BIG',
+  'SMALL',
+  'SUP',
+  'SUB',
+  'BR',
+  'SPAN',
+  'P',
+  'H1',
+  'H2',
+  'H3',
+  'H4'
+])
+// Labels in the text that point to a commentary, by the name the library uses
+const COMMENTATORS = {
+  'Turei Zahav': 'טורי זהב',
+  'Magen Avraham': 'מגן אברהם',
+  'Mishnah Berurah': 'משנה ברורה',
+  "Be'er HaGolah": 'באר הגולה',
+  "Ba'er Hetev": 'באר היטב',
+  'Beur HaGra': 'ביאור הגר״א',
+  'Pithei Teshuva': 'פתחי תשובה',
+  'Siftei Kohen': 'שפתי כהן',
+  "Me'irat Einayim": 'מאירת עיניים',
+  'Ateret Zekenim': 'עטרת זקנים',
+  'Eshel Avraham': 'אשל אברהם'
+}
+const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'TEMPLATE'])
+
+function cleanHTML(html) {
+  const doc = new DOMParser().parseFromString('<body>' + html, 'text/html')
+  const out = document.createDocumentFragment()
+  const walk = (from, to) => {
+    for (const n of from.childNodes) {
+      if (n.nodeType === 3) to.append(n.textContent)
+      else if (n.nodeType === 1) {
+        if (DROP.has(n.tagName)) continue
+        // סימן מפרש בתוך השורה (<i data-commentator data-label="א">) – אות קטנה
+        if (n.dataset?.commentator !== undefined) {
+          if (n.dataset.label) {
+            const s = document.createElement('sup')
+            s.className = 'lbl'
+            s.textContent = n.dataset.label
+            s.title = COMMENTATORS[n.dataset.commentator] || 'ציון למפרש'
+            to.append(s)
+          }
+          continue
+        }
+        if (n.tagName === 'BR') {
+          to.append(' ')
+          continue
+        }
+        if (ALLOWED.has(n.tagName)) {
+          const e = document.createElement(n.tagName === 'P' ? 'span' : n.tagName)
+          walk(n, e)
+          to.append(e)
+          if (n.tagName === 'P') to.append(' ')
+        } else walk(n, to)
+      }
+    }
+  }
+  walk(doc.body, out)
+  return out
+}
+
+/** The words of the source without the commentary labels, which are not part of its text */
+const sourceText = node => {
+  const copy = document.createElement('div')
+  copy.append(node.cloneNode(true))
+  copy.querySelectorAll('.lbl').forEach(n => n.remove())
+  return copy.textContent.replace(/\s+/g, ' ').trim()
+}
+const plainText = html => sourceText(cleanHTML(html))
+
+</script>
+<script>
+'use strict'
+const Logic = (() => {
+  const plain = s => String(s ?? '').replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '')
+  const space = s =>
+    String(s ?? '')
+      .replace(/\s+/g, ' ')
+      .replace(/ ,/g, ',')
+      .trim()
+  const normalize = s =>
+    space(
+      plain(s)
+        .replace(/[\u200e\u200f"'׳״”“’]/g, '')
+        .replace(/[,־-]/g, ' ')
+    ).toLowerCase()
+  function variants(raw) {
+    const text = space(raw),
+      key = normalize(text)
+    const out = new Set([text])
+    const yd = key.match(/^(?:שוע )?(?:יוד|יורה דעה) (?:סימן )?([א-ת]{1,4})$/)
+    if (yd) {
+      const n = yd[1]
+      out.add('שו"ע יו"ד סימן ' + (n.length === 1 ? n + "'" : n.slice(0, -1) + '"' + n.slice(-1)))
+      out.add('שולחן ערוך יורה דעה סימן ' + n)
+    }
+    if (/^[א-ת ]{2,30} [א-ת]{1,4}$/.test(key)) out.add(text + '.')
+    return [...out]
+  }
+  function quote(pick, mode, unpointed) {
+    const text = unpointed ? plain(pick.text) : pick.text
+    if (mode === 'text') return text
+    if (!pick.ref) throw Error('אין מראה מקום מדויק. ניתן לבחור בציטוט בלבד.')
+    return (mode === 'ref' ? '' : '״' + text + '״ ') + '(' + pick.ref + ')'
+  }
+  // "(א)" that opens a verse or a paragraph repeats the number that the reference already gives.
+  function withoutNumber(text, ref) {
+    const number = text.match(/^\(([א-ת]{1,4})\)\s+/)
+    return number && ref.split(/,\s*/).at(-1) === number[1] ? text.slice(number[0].length) : text
+  }
+  function range(rows, start, end, text) {
+    if (start > end) [start, end] = [end, start]
+    const first = rows[start],
+      last = rows[end]
+    if (!first || !last || !space(text)) return null
+    const ref =
+      rows.slice(start, end + 1).every(r => r.ref) && first.ref && last.ref
+        ? first.ref === last.ref
+          ? first.ref
+          : first.ref + ' – ' + last.ref
+        : ''
+    return { text: space(text), ref }
+  }
+  function near(refs, pos) {
+    return refs.map(r => ({ r, d: Math.max(0, r.start - pos, pos - r.end) })).sort((a, b) => a.d - b.d)[0]?.r
+  }
+  function atCursor(refs, pos, text) {
+    const inside = refs.find(r => r.start <= pos && pos < r.end)
+    if (inside) return inside
+    const list = refs
+      .map(r => ({ r, gap: pos < r.start ? text.slice(pos, r.start) : text.slice(r.end, pos) }))
+      .filter(({ gap }) => gap.length <= 8 && /^[\s.,;:()\[\]{}״׳\u200e\u200f]*$/.test(gap))
+      .sort((a, b) => a.gap.length - b.gap.length)
+    return list.length === 1 || list[0]?.gap.length < list[1]?.gap.length ? list[0].r : null
+  }
+  // Match the editor's UTF-16 offsets before normalizing whitespace or Hebrew points.
+  // Only a short excerpt survives the scan. Avoid cutting through a word at the edges.
+  function snippet(text, start, end) {
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > text.length)
+      return null
+    const radius = 54
+    let left = Math.max(0, start - radius),
+      right = Math.min(text.length, end + radius)
+    if (left && !/\s/.test(text[left - 1])) {
+      const gap = text.slice(left, start).search(/\s/)
+      if (gap >= 0 && gap < 18) left += gap + 1
+    }
+    if (right < text.length && !/\s/.test(text[right])) {
+      const tail = text.slice(end, right).match(/\s\S{0,17}$/)
+      if (tail) right = end + tail.index
+    }
+    if (left && /[\uDC00-\uDFFF]/.test(text[left])) left--
+    if (right < text.length && /[\uDC00-\uDFFF]/.test(text[right])) right++
+    const clean = s => s.replace(/\s+/g, ' ')
+    return {
+      before: (left ? '… ' : '') + clean(text.slice(left, start)).trimStart(),
+      match: clean(text.slice(start, end)),
+      after: clean(text.slice(end, right)).trimEnd() + (right < text.length ? ' …' : '')
+    }
+  }
+  function filter(items, query) {
+    const terms = normalize(query).split(' ').filter(Boolean)
+    return items.filter(item => terms.every(t => item.key.includes(t)))
+  }
+  function generation() {
+    let id = 0
+    return () => {
+      const current = ++id
+      return () => current === id
+    }
+  }
+  return { plain, space, normalize, variants, quote, withoutNumber, range, near, atCursor, snippet, filter, generation }
+})()
+if (typeof module !== 'undefined' && module.exports) module.exports = Logic
+
+</script>
+<script>
+'use strict'
+// All entry points go through the same resolution policy, including document marks.
+async function scanText(text) {
+  const result = await helper('inspect', { paras: [{ key: 'q', text }], offline: !ready })
+  return result?.[0]?.refs || []
+}
+function hitTitle(r) {
+  return r.pending ? 'לבדיקה · ' + r.label : (r.context ? r.label + ' ← ' : '') + Logic.space(r.ref)
+}
+function openHit(r) {
+  if (!ready && r.label) state.retryQuery ||= r.label
+  $('q').value = ''
+  if (!r.pending && r.book && ready) return openAt(r.book, r.line, null, r.context)
+  showRead(
+    el('h2', {}, r.label || r.ref),
+    hint(
+      ready
+        ? 'זוהתה הפניה, אך לא נמצאה התאמה ודאית במאגר. בדקו את שם הספר והמספר.'
+        : 'זוהתה הפניה לפי הנוסח בלבד. יש לחבר ספרייה כדי לאמת אותה.',
+      true
+    ),
+    row(
+      btn('עריכת החיפוש', () => {
+        home()
+        $('q').value = r.label || r.ref
+        $('q').focus()
+        $('q').select()
+      }),
+      ready ? btn('ספרים', () => catalog('')) : btn('הגדרות', () => tab('settings'))
+    )
+  )
+}
+function showChoices(hits) {
+  $('q').value = ''
+  showRead(el('h2', {}, 'בחירת הפניה'), ...hits.map(r => item(hitTitle(r), () => openHit(r))))
+}
+const SHORT = { תוס: 'תוספות' }
+const namesCommentary = (name, title, base) => {
+  const full = Logic.normalize(title.replace(/ על .*$/, ''))
+  return full === name || full === name + ' ' + Logic.normalize(base)
+}
+// "רש"י בראשית א א": the words before the place name a commentary on it.
+async function commentaryOn(query, active) {
+  const words = query.split(' ')
+  for (let n = 1; n <= 3 && words.length - n >= 2; n++) {
+    const key = Logic.normalize(words.slice(0, n).join(' '))
+    const name = SHORT[key] || key
+    for (const variant of Logic.variants(words.slice(n).join(' '))) {
+      const hits = await scanText(variant)
+      if (!active()) return null
+      if (hits.length !== 1 || hits[0].pending || !hits[0].book) continue
+      const page = await helper('open', { book: hits[0].book, line: hits[0].line })
+      if (!active()) return null
+      const found = page?.commentary?.find(c => namesCommentary(name, c.title, page.title))
+      if (found) return { hit: hits[0], book: found.book }
+      break
+    }
+  }
+  return null
+}
+async function openCommentary({ hit, book }) {
+  const pendingOpen = openHit(hit)
+  const opening = state.openRequest
+  await pendingOpen
+  if (opening !== state.openRequest || state.tab !== 'read' || state.current?.book !== hit.book) return
+  const picker = $('read').querySelector('.comm-sel')
+  if (!picker) return
+  picker.value = String(book)
+  if (picker.value) await picker.onchange()
+}
+async function search(raw) {
+  const query = Logic.space(raw)
+  if (!query) return home()
+  state.retryQuery = ready ? '' : query
+  showRead(hint('מחפש…'))
+  const active = next()
+  try {
+    let unresolved
+    for (const variant of Logic.variants(query)) {
+      const hits = await scanText(variant)
+      if (!active()) return
+      if (hits.length > 1) return showChoices(hits)
+      if (hits.length === 1) {
+        if (!hits[0].pending) {
+          const named = ready ? await commentaryOn(query, active) : null
+          if (!active()) return
+          return named?.hit.book === hits[0].book ? openCommentary(named) : openHit(hits[0])
+        }
+        unresolved ||= hits[0]
+      }
+    }
+    if (ready && query.length <= 140 && query.includes(' ')) {
+      const result = await helper('printed', { query })
+      if (!active()) return
+      if (result?.ambiguous) {
+        $('q').value = ''
+        return showRead(
+          hint('נמצאה יותר מהתאמה אחת. בחרו ספר ומקום בתוכן העניינים.', true),
+          btn('כל הספרים', () => catalog(''))
+        )
+      }
+      if (result?.book && result.ref) return openAt(result.book, result.line, null, false, result.ref)
+    }
+    const named = ready ? await commentaryOn(query, active) : null
+    if (!active()) return
+    if (named) return openCommentary(named)
+    if (unresolved) return openHit(unresolved)
+    if (!ready)
+      return showRead(
+        hint('הספרייה מנותקת. אפשר לסרוק הפניות בלשונית ״בחיבור״.'),
+        btn('הגדרות', () => tab('settings'))
+      )
+    // One matching book: straight to its contents, without a list of one
+    const found = await helper('catalog', { book: 0, query, offset: 0 })
+    if (!active()) return
+    if (found.total === 1) return toc(found.items[0].book, found.items[0].title)
+    return catalog(query)
+  } catch (e) {
+    if (active())
+      showRead(
+        hint(reason(e), true),
+        btn('הגדרות', () => tab('settings'))
+      )
+  }
+}
+
+async function selectedText() {
+  const doc = ktavya.doc
+  const fn = doc.selectedText || doc.selection
+  if (typeof fn !== 'function') {
+    if (typeof doc.context !== 'function') return ''
+    const ctx = await doc.context(200)
+    const text = ctx?.selected || ctx?.selection?.text || (typeof ctx?.selection === 'string' ? ctx.selection : '')
+    return String(text || '')
+      .trim()
+      .slice(0, 2500)
+  }
+  const selection = await fn.call(doc)
+  return String(typeof selection === 'string' ? selection : selection?.text || '')
+    .trim()
+    .slice(0, 2500)
+}
+async function fromCursor() {
+  showRead(hint('מאתר הפניה…'))
+  const active = next()
+  try {
+    const selected = await selectedText().catch(() => '')
+    if (!active()) return
+    if (selected) return search(selected)
+    const cur = await ktavya.doc.cursor().catch(() => null)
+    let text = cur ? await ktavya.doc.paragraph(cur.para).catch(() => '') : '',
+      pos = cur?.offset
+    if (!text) {
+      const ctx = await ktavya.doc.context(200)
+      if (!active()) return
+      if (ctx.selected || ctx.selection?.text) return search(ctx.selected || ctx.selection.text)
+      text = ctx.before + ctx.after
+      pos = ctx.before.length
+    }
+    const hits = await scanText(text)
+    if (!active()) return
+    const hit = Logic.atCursor(hits, pos, text)
+    if (hit) return openHit(hit)
+    if (hits.length) return showChoices(hits)
+    showRead(hint('לא נמצאה הפניה צמודה לסמן. אפשר להקליד הפניה בשורת החיפוש.'))
+  } catch (e) {
+    if (active()) showRead(hint(reason(e), true))
+  }
+}
+
+</script>
+<script>
+'use strict'
+// Only the chosen row is requested. Render more results on demand.
+function commentControls(p, text, picker, notes) {
+  let selected = null
+  function activate(id) {
+    selected = id
+    picker.value = id == null ? '' : String(id)
+  }
+  let release
+  function reset() {
+    // Removing a long list can clamp scrollTop between two mouse clicks.
+    // Retain only empty space until the second click has landed.
+    if (state.quickInsert && notes.isConnected && notes.childElementCount) {
+      clearTimeout(release)
+      const top = document.querySelector('main').scrollTop
+      if (top > 0) {
+        notes.style.minHeight = notes.offsetHeight + 16 + 'px'
+        release = setTimeout(() => {
+          notes.style.minHeight = ''
+        }, 850)
+      }
+    }
+    activate(null)
+    notes.replaceChildren()
+  }
+  async function load(id, offset = 0) {
+    const active = next()
+    if (!offset) {
+      if (id == null) {
+        reset()
+        drawPage(p)
+        return
+      }
+      clearTimeout(release)
+      notes.style.minHeight = ''
+      activate(id)
+      const base = p.lines.find(l => l.index === p.focus)
+      selectText({
+        ref: Logic.space(base.ref),
+        text: Logic.withoutNumber(sourceText(text.querySelector('.focus .content')), Logic.space(base.ref)),
+        location: bookmark(p)
+      })
+      notes.replaceChildren(hint('טוען פירושים…'))
+    }
+    try {
+      const page = await helper('comments', { book: p.book, comm: id, focus: p.focus, offset })
+      if (!active()) return
+      if (!offset) {
+        const back = btn('חזרה למקור', () => {
+          next()
+          reset()
+          drawPage(p)
+          $('read').querySelector('.focus')?.focus({ preventScroll: true })
+        })
+        back.id = 'backSource'
+        const base = p.lines.find(l => l.index === p.focus)
+        notes.replaceChildren(row(back, el('strong', { className: 'grow' }, base?.ref || p.heading || p.title)))
+      }
+      notes.querySelector('.more')?.remove()
+      if (!page.items?.length) {
+        notes.append(hint('אין פירוש מקושר לשורה שנבחרה.'))
+        notes.scrollIntoView({ block: 'start' })
+        return
+      }
+      const groups = new Map()
+      for (const line of page.items) {
+        if (!groups.has(line.book)) groups.set(line.book, [])
+        groups.get(line.book).push(line)
+      }
+      let choose = !offset
+      for (const lines of groups.values()) {
+        const title = lines[0].title
+        const list = renderLines(
+          lines,
+          title,
+          (_index, activeList) => {
+            notes.querySelectorAll('.lines').forEach(other => {
+              if (other !== activeList) other.querySelectorAll('.focus').forEach(n => n.classList.remove('focus'))
+            })
+          },
+          choose ? 0 : -1
+        )
+        notes.append(el('h2', {}, title), list)
+        choose = false
+      }
+      if (page.more) notes.append(btn('פירושים נוספים', () => load(id, offset + page.items.length), 'more'))
+      if (!offset) notes.scrollIntoView({ block: 'start' })
+    } catch (e) {
+      if (active()) notes.replaceChildren(hint(reason(e), true))
+    }
+  }
+  function option(id, label, title) {
+    const o = new Option(label, String(id))
+    o.title = title
+    picker.append(o)
+  }
+  picker.append(new Option('מפרשים', ''))
+  if (p.commentary.length > 1) option(0, 'כל המפרשים', 'הצגה משותפת לשורה הנבחרת')
+  for (const c of p.commentary) option(c.book, c.title.replace(/ על .*$/, ''), c.title + ' · ' + c.count)
+  picker.onchange = run(() => load(picker.value === '' ? null : Number(picker.value)))
+  return reset
+}
+
+</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props)
+  node.append(...kids.filter(k => k != null))
+  return node
+}
+const helper = (name, params = {}) => ktavya.helper.call(name, params)
+const pref = (key, value) => ktavya.settings.set(key, value).catch(() => notify('לא ניתן לשמור את ההעדפה.'))
+const next = Logic.generation()
+const state = {
+  tab: 'read',
+  mode: 'balanced',
+  get live() {
+    return this.mode !== 'eco'
+  },
+  pins: [],
+  recent: [],
+  history: false,
+  vowels: true,
+  quickInsert: false,
+  size: 18,
+  current: null,
+  pick: null,
+  systems: [],
+  db: '',
+  dest: '',
+  listing: null
+}
+let toastTimer
+function notify(msg) {
+  $('toast').textContent = msg
+  // Above the action area, whatever its height, so the reference being quoted stays visible
+  $('toast').style.bottom = ($('actions').hidden ? 0 : $('actions').offsetHeight) + 8 + 'px'
+  $('toast').hidden = false
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => ($('toast').hidden = true), 2900)
+}
+const reason = e => e?.message || String(e)
+function run(fn) {
+  return (...args) =>
+    Promise.resolve()
+      .then(() => fn(...args))
+      .catch(e => notify(reason(e)))
+}
+const btn = (label, fn, cls = '') => el('button', { type: 'button', className: cls, onclick: run(fn) }, label)
+const item = (title, fn, sub = '') => {
+  const b = btn(title, fn, 'item')
+  if (sub) b.append(el('small', {}, sub))
+  return b
+}
+const hint = (str, error = false) => el('p', { className: error ? 'error' : 'hint' }, str)
+const row = (...kids) => el('div', { className: 'row' }, ...kids)
+let inserting = false
+// The star lives in the title row, which is rebuilt with every page.
+const pin = Object.assign(btn('☆', togglePin), { id: 'pin', title: 'שמירת המקור' })
+function clearPick() {
+  state.pick = null
+  $('copy').disabled = $('insert').disabled = pin.disabled = true
+  $('citation').textContent = 'לא נבחר מקטע'
+  $('insert').title = ''
+  $('reviewQuote').disabled = true
+  $('part').textContent = $('excerpt').textContent = ''
+  expandQuote(false)
+}
+let readingOnly = false
+function setReading(enabled) {
+  const main = document.querySelector('main')
+  const at = main.scrollTop
+  readingOnly = Boolean(enabled && state.current && state.tab === 'read')
+  document.querySelector('header').hidden = readingOnly
+  const button = $('reading')
+  if (button) {
+    button.textContent = readingOnly ? 'חזרה' : 'קריאה'
+    button.title = readingOnly ? 'חזרה לחיפוש וללשוניות · Esc' : 'מצב קריאה מורחב'
+    button.setAttribute('aria-pressed', String(readingOnly))
+  }
+  main.scrollTop = at
+}
+function tab(name) {
+  if (readingOnly) setReading(false)
+  openChoice(false)
+  next()
+  state.tab = name
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== name
+  for (const b of document.querySelectorAll('[data-tab]')) {
+    b.classList.toggle('active', b.dataset.tab === name)
+    b.setAttribute('aria-pressed', String(b.dataset.tab === name))
+  }
+  $('opts').classList.toggle('active', name === 'settings')
+  $('actions').hidden = name !== 'read' || !state.current
+  document.querySelector('main').scrollTop = 0
+}
+function showRead(...nodes) {
+  clearPick()
+  state.current = null
+  tab('read')
+  $('read').replaceChildren(...nodes)
+}
+function connectionHint() {
+  const info = el('small', { id: 'connectionHint' })
+  info.textContent = ready
+    ? state.bookCount + ' ספרים מחוברים · קריאה בלבד'
+    : connecting
+      ? 'בודק חיבור…'
+      : 'הספרייה מנותקת'
+  return info
+}
+function focusSearch() {
+  state.retryQuery = ''
+  home()
+  $('q').focus()
+}
+const SAMPLES = examples
+function home() {
+  state.retryQuery = ''
+  $('q').value = ''
+  showRead(
+    el('h2', {}, 'פתיחת מקור'),
+    connectionHint(),
+    hint('הקלידו מראה מקום או שם ספר. בחיבור אפשר לסמן הפניה או להציב בה את הסמן.'),
+    row(
+      btn('מהסמן', fromCursor, 'primary'),
+      btn('כל הספרים', () => catalog(''))
+    ),
+    el('h2', {}, 'חיפושים לדוגמה'),
+    row(...SAMPLES.map(q => btn(q, () => search(q))))
+  )
+  if (!ready && !connecting) $('read').append(btn('חיבור לספרייה', () => tab('settings')))
+  if (ready && state.resume) $('read').prepend(btn('חזרה אל ' + state.resume.ref, () => reopen(state.resume), 'resume'))
+  if (state.pins.length)
+    $('read').append(el('h2', {}, 'שמורים'), ...state.pins.slice(0, 5).map(p => item(p.ref, () => reopen(p))))
+}
+function navigate(name) {
+  if (name === 'books' && !ready) return tab('settings')
+  if (name === 'books') return catalog('')
+  if (name === 'read' && !state.current) return home()
+  tab(name)
+  if (name === 'doc') {
+    drawDoc()
+  }
+  if (name === 'pins') renderPins()
+  // Back to the line that was being read, not to the top of the page
+  if (name === 'read') $('read').querySelector('.focus')?.scrollIntoView({ block: 'center' })
+}
+for (const b of document.querySelectorAll('[data-tab]')) {
+  b.onclick = run(() => navigate(b.dataset.tab))
+}
+$('backRead').onclick = () => navigate('read')
+$('opts').onclick = () => (state.tab === 'settings' ? navigate('read') : tab('settings'))
+$('badge').onclick = () => {
+  $('db').scrollIntoView({ block: 'center' })
+  $('db').focus()
+}
+$('q').oninput = () => {
+  if (!$('q').value.trim()) return home()
+  showRead(hint('לחצו Enter לחיפוש.'))
+}
+$('find').onsubmit = e => {
+  e.preventDefault()
+  if (!$('q').value.trim()) return focusSearch()
+  run(search)($('q').value)
+}
+$('here').onclick = run(fromCursor)
+function pinKey(p) {
+  return p.title && p.ref ? JSON.stringify([p.title, p.ref]) : [p.book, p.line].join('|')
+}
+function bookmark(p) {
+  const ref = Logic.space(
+    p.lines.find(l => l.index === p.focus)?.ref || [p.title, p.heading].filter(Boolean).join(', ')
+  )
+  return {
+    book: p.book,
+    line: p.focus,
+    ref,
+    rawRef: p.lines.find(l => l.index === p.focus)?.ref,
+    title: p.title
+  }
+}
+function star() {
+  const p = state.current
+  if (!p) return
+  const saved = state.pins.some(x => pinKey(x) === pinKey(state.pick?.location || bookmark(p)))
+  pin.setAttribute('aria-pressed', String(saved))
+  pin.textContent = saved ? '★' : '☆'
+  pin.title = saved ? 'הסרה מהשמורים' : 'שמירת המקור'
+  pin.setAttribute('aria-label', pin.title)
+}
+async function togglePin() {
+  if (!state.current) return
+  const p = state.pick?.location || bookmark(state.current),
+    k = pinKey(p)
+  const filtered = state.pins.filter(x => pinKey(x) !== k)
+  const pins = filtered.length < state.pins.length ? filtered : [p, ...filtered]
+  await ktavya.settings.set('pins', pins)
+  state.pins = pins
+  star()
+  notify(pins.includes(p) ? 'המקור נשמר בלשונית ״שמורים״' : 'המקור הוסר מהשמורים')
+}
+function reopen(p) {
+  if (!ready) return tab('settings')
+  return openAt(p.book, p.line, p)
+}
+function renderPins() {
+  $('saved').replaceChildren(
+    ...state.pins.map(p =>
+      row(
+        item(p.ref, () => reopen(p), p.title),
+        btn('הסרה', async () => {
+          const pins = state.pins.filter(x => x !== p)
+          await ktavya.settings.set('pins', pins)
+          state.pins = pins
+          renderPins()
+          star()
+        })
+      )
+    )
+  )
+  if (!state.pins.length) $('saved').append(hint('אפשר לשמור מקור בכוכב שבחלונית העיון.'))
+  $('recent').replaceChildren(...state.recent.map(p => item(p.ref, () => reopen(p))))
+  $('forget').hidden = !state.recent.length
+  if (!state.history) $('recent').append(hint('אפשר להפעיל שמירת היסטוריה בהגדרות.'))
+}
+$('forget').onclick = run(async () => {
+  await ktavya.settings.set('recent', [])
+  state.recent = []
+  renderPins()
+})
+async function openAt(book, line, saved = null, contextual = false, printedRef = '') {
+  state.openRequest = {}
+  showRead(hint('טוען מקור…'))
+  $('q').value = ''
+  const active = next()
+  try {
+    if (saved?.title) {
+      try {
+        const restored = await helper('restore', { title: saved.title, ref: saved.rawRef || saved.ref })
+        if (!active()) return
+        book = restored.book
+        line = restored.line
+      } catch (e) {
+        if (!active()) return
+        if (saved.rawRef) {
+          showRead(
+            hint(reason(e), true),
+            btn('חיפוש מחדש', () => search(saved.ref))
+          )
+          return
+        }
+      }
+    }
+    const p = await helper('open', { book, line })
+    if (!active()) return
+    if (!p?.lines?.length) throw Error('לא נמצא טקסט במקום המבוקש.')
+    if (printedRef && (p.focus !== line || p.lines.find(x => x.index === line)?.ref !== printedRef))
+      throw Error('מראה המקום השתנה. חפשו מחדש.')
+    p.printed = !!printedRef
+    p.commentary ||= []
+    if (!p.lines.some(l => l.index === p.focus)) {
+      p.approximate = true
+      if (saved) throw Error('המיקום השמור חסר במאגר. חפשו את ההפניה מחדש.')
+      p.focus = p.lines[0].index
+    }
+    const current = bookmark(p)
+    if (
+      saved &&
+      (Logic.normalize(current.ref) !== Logic.normalize(saved.ref) || (saved.title && saved.title !== p.title))
+    ) {
+      showRead(
+        hint('הספרייה השתנתה. המיקום השמור אינו תואם עוד להפניה.', true),
+        btn('חיפוש מחדש לפי ההפניה', () => search(saved.ref))
+      )
+      return
+    }
+    // A section title is navigation, not a sentence to quote.
+    p.contextual = contextual
+    const currentLine = p.lines.find(l => l.index === p.focus)
+    if (
+      !currentLine.ref &&
+      Logic.normalize(plainText(currentLine.html)) === Logic.normalize(p.heading?.split(' · ').at(-1))
+    ) {
+      const first = p.lines.find(l => l.index > p.focus && l.ref)
+      p.approximate = true
+      if (first) p.focus = first.index
+    }
+    state.current = p
+    if (p.lines.find(l => l.index === p.focus)?.ref) state.resume = bookmark(p)
+    drawPage(p)
+    systems().catch(() => {})
+    if (state.history) {
+      state.recent = [
+        bookmark(p),
+        ...state.recent.filter(x => pinKey(x) !== pinKey(state.pick?.location || bookmark(p)))
+      ].slice(0, 20)
+      pref('recent', state.recent)
+    }
+  } catch (e) {
+    if (active()) showRead(hint(reason(e), true), btn('חיפוש חדש', home))
+  }
+}
+
+function selectText(pick) {
+  if (!pick?.text) return clearPick()
+  state.pick = pick
+  const noRef = !pick.ref
+  const format = $('format')
+  for (const option of format.options) option.disabled = noRef && option.value !== 'text'
+  if (noRef && format.value !== 'text') {
+    state.previousFormat = format.value
+    format.value = 'text'
+  } else if (!noRef && state.previousFormat) {
+    format.value = state.previousFormat
+    state.previousFormat = null
+  }
+  pin.disabled = noRef
+  $('copy').disabled = false
+  $('insert').disabled = inserting
+  $('reviewQuote').disabled = false
+  $('part').textContent = pick.partial ? 'בחירה מתוך ' : ''
+  $('citation').textContent = pick.ref || 'ללא מראה מקום מדויק'
+  $('reviewQuote').title = 'תצוגה לפני הוספה · ' + $('citation').textContent
+  updateExcerpt()
+  drawChoice()
+  $('actions').hidden = state.tab !== 'read'
+  star()
+}
+// Keep ordinary text selection when the shortcut is off. When it is on, the
+// editor receives exactly one whole database segment, never a browser-selected word.
+function quickGesture(event) {
+  return (
+    state.quickInsert &&
+    event.button === 0 &&
+    !event.altKey &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.shiftKey &&
+    state.tab === 'read'
+  )
+}
+function renderLines(lines, title, onSelect, focus) {
+  const list = el('div', { className: 'lines' })
+  const rows = lines.map(l => {
+    const body = el('div', { className: 'content' }, cleanHTML(l.html || ''))
+    if (!state.vowels) {
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) walker.currentNode.nodeValue = Logic.plain(walker.currentNode.nodeValue)
+    }
+    const ref = Logic.space(l.ref)
+    const label = ref ? el('small', { title: ref }, ref) : null
+    const inline = label && ref.length <= 30 && !body.querySelector('h1,h2,h3,h4')
+    const node = el('article', { tabIndex: 0, className: inline ? 'inlineRef' : '' }, label, body)
+    list.append(node)
+    return { body, node, ref, text: Logic.withoutNumber(sourceText(body), ref) }
+  })
+  function choose(i, withSelection) {
+    const sel = window.getSelection()
+    let pick = rows[i],
+      first = i,
+      last = i
+    if (withSelection && sel?.rangeCount && !sel.isCollapsed && sel.toString().trim()) {
+      const range = sel.getRangeAt(0)
+      first = rows.findIndex(r => r.body.contains(range.startContainer))
+      last = rows.findIndex(r => r.body.contains(range.endContainer))
+      if (first < 0 || last < first) {
+        clearPick()
+        notify('בחרו טקסט בתוך מקור אחד.')
+        return
+      }
+      const parts = []
+      for (let n = first; n <= last; n++) {
+        const part = document.createRange()
+        part.selectNodeContents(rows[n].body)
+        if (n === first) part.setStart(range.startContainer, range.startOffset)
+        if (n === last) part.setEnd(range.endContainer, range.endOffset)
+        parts.push(sourceText(part.cloneContents()))
+      }
+      pick = Logic.range(rows, first, last, parts.join(' '))
+      if (pick) pick.partial = true
+    }
+    rows.forEach((r, j) => r.node.classList.toggle('focus', j >= first && j <= last))
+    onSelect(first, list)
+    if (rows[first].ref && state.current && !lines[first].book) state.resume = bookmark(state.current)
+    if (pick) {
+      const line = lines[first]
+      pick.location = {
+        book: line.book || state.current.book,
+        line: line.index,
+        ref: rows[first].ref,
+        rawRef: line.ref,
+        title: line.title || state.current.title
+      }
+    }
+    selectText(pick)
+  }
+  rows.forEach((r, i) => {
+    r.node.onmousedown = event => {
+      if (event.detail === 2 && quickGesture(event)) event.preventDefault()
+    }
+    r.node.onmouseup = event => {
+      if (event.button !== 0 || (event.detail >= 2 && quickGesture(event))) return
+      choose(i, true)
+    }
+    r.node.ondblclick = event => {
+      if (!quickGesture(event) || !r.node.isConnected || inserting) return
+      event.preventDefault()
+      window.getSelection()?.removeAllRanges()
+      choose(i, false)
+      if (!state.pick) return
+      if (!r.ref) {
+        notify('אין למקטע מראה מקום מדויק. להוספת הטקסט בלבד לחצו על ״הוספה״.')
+        return
+      }
+      insertSelection().catch(error => notify(reason(error)))
+    }
+    r.node.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        choose(i, false)
+      }
+    }
+  })
+  if (rows.length && focus >= 0) choose(focus, false)
+  return list
+}
+function drawPage(p) {
+  const nav = (label, line, title) =>
+    Object.assign(
+      btn(label, async () => {
+        const keepReading = readingOnly
+        const navigating = openAt(p.book, line)
+        const request = state.openRequest
+        await navigating
+        if (keepReading && state.openRequest === request && state.current?.book === p.book) setReading(true)
+      }),
+      { disabled: line == null, title, ariaLabel: title }
+    )
+  const name = [p.title, p.heading].filter(Boolean).join(' · ')
+  const contents = () => toc(p.book, p.title, p.focus)
+  const title = el(
+    'button',
+    { type: 'button', className: 'title', title: name + ' · לתוכן העניינים', onclick: run(contents) },
+    el('strong', {}, p.title, p.heading ? ' · ' + p.heading : '')
+  )
+  const picker = el('select', { className: 'comm-sel', title: 'בחירת מפרש', 'aria-label': 'בחירת מפרש' })
+  const reading = btn('', () => setReading(!readingOnly), 'reading')
+  reading.id = 'reading'
+  const bar = row(
+    nav('›', p.prev, 'הקודם'),
+    title,
+    nav('‹', p.next, 'הבא'),
+    ...(p.commentary.length ? [picker] : []),
+    pin,
+    reading
+  )
+  bar.classList.add('bar')
+  const notes = el('div', { className: 'comm' })
+  let resetComments = () => {}
+  const warning = el(
+    'p',
+    { className: 'notice', hidden: !p.approximate && !p.contextual && !p.printed },
+    [
+      p.printed ? 'המקור אותר לפי מראה המקום הרשום בספר.' : '',
+      p.contextual ? 'הפניה לפי ההקשר. ודאו שזה המקום שהתכוונתם אליו.' : '',
+      p.approximate ? 'מוצגת תחילת החלק. בחרו את שורת המקור הרצויה.' : ''
+    ]
+      .filter(Boolean)
+      .join(' ')
+  )
+  const text = renderLines(
+    p.lines,
+    [p.title, p.heading].filter(Boolean).join(', '),
+    i => {
+      next()
+      p.focus = p.lines[i].index
+      resetComments()
+    },
+    p.lines.findIndex(l => l.index === p.focus)
+  )
+  resetComments = commentControls(p, text, picker, notes)
+  const missing =
+    !p.commentary.length && state.links === false
+      ? [hint('אין בספרייה זו טבלאות קישור תקינות למפרשים. אפשר לחפש ספר בשם.')]
+      : []
+  $('read').replaceChildren(bar, warning, text, ...(p.commentary.length ? [notes] : missing))
+  setReading(readingOnly)
+  text.querySelector('.focus')?.scrollIntoView({ block: 'center' })
+}
+// The two selects hold the choice; the panel shows every option as a button, one click each.
+function drawChoice() {
+  for (const chips of document.querySelectorAll('.chips')) {
+    const select = $(chips.dataset.for)
+    chips.replaceChildren(
+      ...[...select.options].map(o => {
+        const chip = btn(
+          o.text,
+          () => {
+            select.value = o.value
+            select.onchange()
+            openChoice(false)
+            $(choiceSource).focus()
+          },
+          o.selected ? 'on' : ''
+        )
+        chip.disabled = o.disabled
+        chip.setAttribute('aria-pressed', String(o.selected))
+        return chip
+      })
+    )
+  }
+  const dest = $('dest').selectedOptions[0]
+  const type = $('format').selectedOptions[0].text
+  $('howText').textContent = type === 'מראה מקום בלבד' ? 'מראה מקום' : type
+  $('how').title = 'סוג הציטוט · ' + type
+  $('whereText').textContent = dest?.value ? dest.text.replace(/^ביאור · /, '') : 'לסמן'
+  $('where').title = 'יעד ההוספה · ' + (dest?.text || 'במקום הסמן')
+  $('where').setAttribute('aria-label', $('where').title)
+  $('how').setAttribute('aria-label', $('how').title)
+  $('where').classList.toggle('note', !!dest?.value)
+  $('insert').setAttribute('aria-label', 'הוספה · ' + (dest?.text || 'במקום הסמן'))
+}
+let choiceSource = 'how'
+function openChoice(open, source = choiceSource) {
+  choiceSource = source
+  $('choice').hidden = !open
+  for (const id of ['how', 'where']) $(id).setAttribute('aria-expanded', String(open))
+  $('choice').classList.toggle('destFirst', source === 'where')
+  if (open) $('choice').scrollTop = 0
+}
+for (const id of ['how', 'where']) $(id).onclick = () => openChoice($('choice').hidden || choiceSource !== id, id)
+document.addEventListener('mousedown', e => {
+  if (!e.target.closest('#choice, #how, #where')) openChoice(false)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('choice').hidden) {
+    openChoice(false)
+    $(choiceSource).focus()
+  } else if (e.key === 'Escape' && !$('excerpt').hidden) {
+    expandQuote(false)
+  } else if (e.key === 'Escape' && readingOnly) {
+    setReading(false)
+    $('reading')?.focus()
+  }
+})
+// Ctrl+C on marked text follows the same checkbox as the copy button.
+$('read').addEventListener('copy', e => {
+  const text = window.getSelection()?.toString()
+  if (!text || !$('plain').checked) return
+  e.preventDefault()
+  e.clipboardData.setData('text/plain', Logic.plain(text))
+})
+function expandQuote(expanded) {
+  $('excerpt').hidden = !expanded
+  $('reviewQuote').setAttribute('aria-expanded', String(expanded))
+  $('reviewQuote').querySelector('.indicator').textContent = expanded ? 'סגירה' : 'תצוגה'
+}
+$('reviewQuote').onclick = () => expandQuote($('excerpt').hidden)
+function updateExcerpt() {
+  if (!state.pick) return
+  const value = formatted()
+  $('insert').title = value.slice(0, 600)
+  $('excerpt').textContent = value
+  $('excerpt').scrollTop = 0
+}
+function formatted() {
+  if (!state.pick) throw Error('בחרו קטע לציטוט.')
+  return Logic.quote(state.pick, $('format').value, $('plain').checked)
+}
+$('copy').onclick = run(async () => {
+  const str = formatted()
+  try {
+    await navigator.clipboard.writeText(str)
+  } catch {
+    const temp = el('textarea', { value: str, readOnly: true })
+    $('actions').append(temp)
+    temp.select()
+    if (!document.execCommand('copy')) {
+      notify('לחצו Ctrl+C להעתקה.')
+      temp.onblur = () => temp.remove()
+      return
+    }
+    temp.remove()
+  }
+  notify($('plain').checked ? 'הועתק בלי ניקוד' : 'הועתק')
+})
+let systemsRevision = 0
+async function systems(preferred) {
+  const current = ++systemsRevision
+  const all = await ktavya.doc.systems()
+  if (current !== systemsRevision) return
+  preferred ??= state.dest
+  state.systems = all.filter(s => !s.nestedOnly)
+  $('dest').replaceChildren(
+    new Option('במקום הסמן', ''),
+    ...state.systems.map(s => new Option('ביאור · ' + s.name, s.id))
+  )
+  if (state.systems.some(s => String(s.id) === preferred)) $('dest').value = preferred
+  else if (preferred) {
+    $('dest').append(new Option('יש לבחור יעד מחדש', preferred))
+    $('dest').value = preferred
+  }
+  drawChoice()
+}
+async function insertSelection() {
+  if (inserting || !state.pick) return
+  if (state.dest && !$('dest').value) throw Error('יעד ההוספה עדיין אינו זמין. בדקו את מערכות הביאורים.')
+  const text = formatted(),
+    target = $('dest').value,
+    pick = state.pick
+  inserting = true
+  $('insert').disabled = true
+  try {
+    let result
+    if (target) {
+      const all = await ktavya.doc.systems()
+      const sys = all.find(s => String(s.id) === target && !s.nestedOnly)
+      if (!sys) {
+        // Keep a missing destination explicit. Never reroute a repeated click to the body.
+        await systems(target)
+        throw Error('מערכת הביאורים השתנתה. בחרו יעד מחדש.')
+      }
+      if (state.pick !== pick || state.tab !== 'read' || $('dest').value !== target)
+        throw Error('הבחירה השתנתה. נסו שוב.')
+      result = await ktavya.edit.insertNote(sys.id, text)
+    } else if (typeof ktavya.edit.insertAfterSelection === 'function')
+      result = await ktavya.edit.insertAfterSelection(text)
+    else {
+      if (await selectedText()) throw Error('יש בחירה פעילה. הציבו סמן כדי למנוע החלפת מילים.')
+      if (state.pick !== pick || state.tab !== 'read' || $('dest').value !== target)
+        throw Error('הבחירה השתנתה. נסו שוב.')
+      result = await ktavya.edit.insertText(text)
+    }
+    if (result === false) throw Error('ההוספה נכשלה. הציבו סמן בחיבור.')
+    notify(target ? 'נוסף כביאור' : 'נוסף לחיבור')
+  } finally {
+    inserting = false
+    $('insert').disabled = !state.pick
+  }
+}
+$('insert').onclick = run(insertSelection)
+for (const id of ['dest', 'format', 'plain'])
+  $(id).onchange = () => {
+    const value = id === 'plain' ? $(id).checked : $(id).value
+    if (id === 'dest') state.dest = value
+    if (id !== 'dest') updateExcerpt()
+    drawChoice()
+    pref(id, value)
+  }
+function size(delta) {
+  state.size = Math.min(34, Math.max(14, state.size + delta))
+  document.documentElement.style.setProperty('--size', state.size + 'px')
+  if (delta) pref('size', state.size)
+}
+$('larger').onclick = () => size(1)
+$('smaller').onclick = () => size(-1)
+
+function pages(root, getEntries, make) {
+  root.replaceChildren()
+  let offset = 0
+  const more = () => {
+    const entries = getEntries()
+    const batch = entries.slice(offset, offset + 50)
+    root.append(...batch.map(make))
+    offset += batch.length
+    if (offset < entries.length) {
+      const b = btn('עוד תוצאות · ' + (entries.length - offset), () => {
+        b.remove()
+        more()
+      })
+      root.append(b)
+    }
+  }
+  more()
+}
+let filterTimer
+// near: a line in the book; the list opens on the page of its heading and marks it
+async function showList(offset = 0, near) {
+  clearTimeout(filterTimer)
+  if (state.tab !== 'books' || !state.listing) return
+  const { book, title } = state.listing
+  const query = $('filter').value.trim()
+  const active = next()
+  $('results').replaceChildren(hint('טוען…'))
+  try {
+    const page = await helper(book ? 'toc' : 'catalog', { book, query, offset, near })
+    if (!active()) return
+    const { items, total } = page
+    offset = page.offset ?? offset
+    const back = btn('חזרה לספרים', () => catalog(state.listing.lastQuery, state.listing.lastOffset))
+    const heading = el('h2', {}, title + ' · ' + total.toLocaleString('he-IL'))
+    $('results').replaceChildren(...(book ? [back, heading] : [heading]))
+    if (!items.length) {
+      $('results').append(hint('אין התאמה. נסו לחפש לפי מילה מהכותרת או בדקו את מראה המקום.'))
+      return
+    }
+    state.listing.offset = offset
+    const end = offset + items.length
+    const pager = () => {
+      const nav = row()
+      if (offset > 0) nav.append(btn('הקודמים', () => showList(Math.max(0, offset - 60))))
+      if (total > items.length)
+        nav.append(el('small', { className: 'grow' }, offset + 1 + '–' + end + ' מתוך ' + total))
+      if (end < total) nav.append(btn('הבאים', () => showList(end)))
+      return nav.children.length ? [nav] : []
+    }
+    $('results').append(...pager())
+    const here = near == null ? null : items.findLast(x => x.line <= near)
+    let current
+    for (const x of items) {
+      const action = book ? () => openAt(book, x.line) : () => toc(x.book, x.title)
+      const entry = item(x.title, action)
+      if (x.level > 1) entry.style.paddingInlineStart = Math.min(4, x.level - 1) * 12 + 5 + 'px'
+      if (x === here) {
+        current = entry
+        entry.classList.add('here')
+        entry.setAttribute('aria-current', 'true')
+      }
+      $('results').append(entry)
+    }
+    $('results').append(...pager())
+    document.querySelector('main').scrollTop = 0
+    current?.scrollIntoView({ block: 'center' })
+  } catch (e) {
+    if (active())
+      $('results').replaceChildren(
+        hint(reason(e), true),
+        btn('הגדרות', () => tab('settings'))
+      )
+  }
+}
+$('filter').oninput = () => {
+  next()
+  clearTimeout(filterTimer)
+  $('results').replaceChildren(hint('מסנן…'))
+  filterTimer = setTimeout(() => showList(), 150)
+}
+$('catalog').onclick = run(() => catalog(''))
+function catalog(query = '', offset = 0) {
+  if (!ready) return tab('settings')
+  $('q').value = ''
+  tab('books')
+  $('filter').value = query
+  $('filter').placeholder = 'סינון לפי שם ספר'
+  state.listing = { book: 0, title: query ? 'ספרים מתאימים' : 'ספרים' }
+  return showList(offset)
+}
+function toc(book, title, near) {
+  const lastQuery = state.listing?.book ? state.listing.lastQuery : $('filter').value
+  const lastOffset = state.listing?.book ? state.listing.lastOffset : state.listing?.offset
+  tab('books')
+  state.listing = { book, title, lastQuery: lastQuery || '', lastOffset: lastOffset || 0 }
+  $('filter').value = ''
+  $('filter').placeholder = 'סינון בתוכן העניינים'
+  return showList(0, near)
+}
+
+</script>
+<script>
+'use strict'
+// Keep the index in the pane. The host can optionally accept paragraph-level patches.
+const modes = {
+  eco: 'חסכוני · אין סריקה אוטומטית. לחצו על ״סריקה מלאה״ כשתרצו לבדוק את החיבור.',
+  balanced: 'מאוזן · זיהוי מהיר בזמן הכתיבה. לסקירת הפניות מורכבות לחצו על ״סריקה מלאה״.',
+  advanced: 'מתקדם · זיהוי מורחב בזמן הכתיבה, כולל הפניות המשך והצעות לבדיקה.'
+}
+let refs = new Map(),
+  order = [],
+  origins = new Map(),
+  positions = new Set()
+let pending = new Set(),
+  full = false,
+  manual = false,
+  busy = false,
+  timer,
+  revision = 0
+let ready = false,
+  connecting = true,
+  due = false,
+  working = null,
+  patchSupported = true
+let sequence = 0,
+  lastScan = '',
+  markQueue = Promise.resolve()
+const stillCurrent = (key, r) =>
+  !full && !working?.all && !working?.keys.has(key) && !pending.has(key) && refs.get(key)?.includes(r)
+function showMode() {
+  if (!$('mode').disabled) $('mode').value = state.mode
+  $('modeInfo').textContent = modes[state.mode]
+  $('scanInfo').textContent = lastScan || modes[state.mode]
+}
+function resetScan() {
+  revision++
+  clearTimeout(timer)
+  full = manual = due = false
+  pending.clear()
+  refs.clear()
+  drawDoc.rows = []
+  order = []
+  positions.clear()
+  origins.clear()
+  lastScan = ''
+  $('hits').replaceChildren()
+  $('count').textContent = ''
+  showMode()
+}
+// Serialize editor writes so a delayed reply cannot restore marks after a mode switch.
+function writeMarks(task) {
+  const operation = markQueue.then(task)
+  markQueue = operation.catch(() => {})
+  return operation
+}
+async function scanBatch(paras, rev, deep) {
+  const out = new Map()
+  for (let i = 0; i < paras.length; i += 150) {
+    if (rev !== revision) return
+    const part = paras.slice(i, i + 150).filter(p => /[א-ת]/.test(p.text))
+    if (!part.length) continue
+    // Equal strings in one batch share recognition only. All positions, origins
+    // and marks belong to the original paragraphs, including repeated notes.
+    const unique = new Map()
+    for (const { key, text } of part) if (!unique.has(text)) unique.set(text, { key, text })
+    const rows = await helper(deep ? 'inspect' : 'scan', { paras: [...unique.values()], offline: !ready })
+    if (rev !== revision) return
+    const results = new Map((rows || []).map(r => [r.key, r.refs]))
+    for (const p of part) {
+      const found = results.get(unique.get(p.text).key)
+      if (!found?.length) continue
+      const list = found.map(hit => {
+        const snippet = Logic.snippet(p.text, hit.start, hit.end)
+        const r = {
+          ...hit,
+          label: hit.label || snippet?.match || hit.ref,
+          snippet,
+          origin: p.origin || '',
+          light: !deep
+        }
+        r.mark = {
+          para: p.key,
+          start: r.start,
+          end: r.end,
+          id: p.key + '|' + ++sequence,
+          style: r.pending ? 'dashed' : 'dotted',
+          title: hitTitle(r)
+        }
+        return r
+      })
+      out.set(p.key, list)
+    }
+  }
+  return out
+}
+
+async function updateMarks(keys = null, rev = revision) {
+  if (state.tab === 'doc') drawDoc()
+  if (!state.live) return
+  await writeMarks(async () => {
+    if (revision !== rev || !state.live) return
+    if (keys && patchSupported && typeof ktavya.marks.patch === 'function') {
+      const changes = keys.map(para => ({ para, marks: (refs.get(para) || []).map(r => r.mark) }))
+      try {
+        if ((await ktavya.marks.patch(changes)) !== false) return
+      } catch {
+        /* A previous host may not support replace-by-paragraph. */
+      }
+      patchSupported = false
+    }
+    if (revision !== rev) return
+    const marks = []
+    for (const list of refs.values()) for (const r of list) marks.push(r.mark)
+    try {
+      await ktavya.marks.set(marks)
+    } catch (error) {
+      if (!marks.some(m => m.style === 'dashed')) throw error
+      await ktavya.marks.set(marks.filter(m => m.style === 'dotted'))
+    }
+  })
+}
+function indexOrder(paras) {
+  order = paras.map(p => p.key)
+  positions = new Set(order)
+  origins = new Map(paras.filter(p => p.origin).map(p => [p.key, p.origin]))
+}
+async function readChanges(keys, rev) {
+  // Structural changes may delete, move or add records. Refresh order once.
+  if (keys.length <= 24 && keys.every(key => positions.has(key))) {
+    const paras = []
+    for (const key of keys) {
+      if (rev !== revision) return []
+      try {
+        const text = await ktavya.doc.paragraph(key)
+        if (typeof text === 'string') paras.push({ key, text, origin: origins.get(key) })
+      } catch {
+        /* Verify deletion against the current index. */
+      }
+    }
+    if (paras.length === keys.length) return paras
+  }
+  const current = await ktavya.doc.paragraphs()
+  if (rev !== revision) return []
+  const changed = new Set(keys)
+  // Also cover a simultaneous insertion/deletion if a host reported just one side.
+  const now = new Set(current.map(p => p.key))
+  for (const k of order) if (!now.has(k)) changed.add(k)
+  for (const p of current)
+    if (!positions.has(p.key) || origins.get(p.key) !== (p.origin || undefined)) changed.add(p.key)
+  indexOrder(current)
+  keys.length = 0
+  for (const k of changed) keys.push(k)
+  return current.filter(p => changed.has(p.key))
+}
+async function processScans() {
+  due = true
+  if (connecting || busy) return
+  busy = true
+  try {
+    while (due && !connecting && (pending.size || full) && (state.live || manual)) {
+      const rev = revision,
+        all = full,
+        explicit = manual,
+        keys = [...pending]
+      const deep = explicit || state.mode === 'advanced' || !ready
+      due = full = manual = false
+      pending.clear()
+      working = { all, keys: new Set(keys) }
+      try {
+        const paras = all ? await ktavya.doc.paragraphs() : await readChanges(keys, rev)
+        if (rev !== revision) continue
+        const out = await scanBatch(paras, rev, deep)
+        if (rev !== revision || !out) continue
+        if (all) {
+          indexOrder(paras)
+          refs = out
+        } else {
+          for (const k of keys) refs.delete(k)
+          for (const [k, v] of out) refs.set(k, v)
+        }
+        // Edits received while a batch was running are already scheduled.
+        // Never publish a result for an outdated version of those paragraphs.
+        for (const k of pending) refs.delete(k)
+        working = null
+        lastScan = explicit
+          ? 'הסריקה המלאה הסתיימה. ' + modes[state.mode]
+          : !ready
+            ? 'אין חיבור לספרייה. ההפניות ממתינות לאימות.'
+            : modes[state.mode]
+        showMode()
+        await updateMarks(all ? null : keys, rev)
+      } catch (e) {
+        if (rev !== revision) continue
+        // No prior result is safe to use after a failed scan.
+        patchSupported = false
+        if (all) refs.clear()
+        else for (const k of keys) refs.delete(k)
+        if (state.live) await writeMarks(() => ktavya.marks.clear()).catch(() => {})
+        if (state.tab === 'doc') drawDoc()
+        $('status').textContent = reason(e)
+        $('count').textContent = 'הסריקה נכשלה · ' + reason(e)
+      } finally {
+        working = null
+      }
+    }
+  } finally {
+    busy = false
+  }
+}
+function queueScan(all = false, force = false, keys = [], explicit = false) {
+  if (!state.live && !explicit) return
+  if (all) {
+    revision++
+    full = true
+    pending.clear()
+  } else for (const k of keys) pending.add(k)
+  manual ||= explicit
+  due = false
+  clearTimeout(timer)
+  timer = setTimeout(processScans, force ? 0 : 500)
+}
+function requestFull() {
+  $('count').textContent = 'סורק…'
+  $('scanInfo').textContent = 'סריקה מלאה של החיבור'
+  queueScan(true, true, [], true)
+}
+async function openDocumentHit(key, r) {
+  if (!stillCurrent(key, r)) return notify('החיבור השתנה. המתינו לסיום הסריקה.')
+  if (!r.light) return openHit(r)
+  // Recheck lightweight matches against the entire paragraph before opening.
+  const active = next()
+  const text = await ktavya.doc.paragraph(key)
+  if (!active() || !stillCurrent(key, r)) return
+  const hits = await scanText(text)
+  if (!active() || !stillCurrent(key, r)) return
+  const overlaps = hits.filter(h => h.start < r.end && h.end > r.start)
+  if (overlaps.length === 1) return openHit(overlaps[0])
+  if (overlaps.length > 1) return showChoices(overlaps)
+  return openHit({ ...r, pending: true, book: 0 })
+}
+let reviewOnly = false
+$('review').onclick = () => {
+  reviewOnly = true
+  drawDoc()
+}
+$('every').onclick = () => {
+  reviewOnly = false
+  drawDoc()
+}
+function drawDoc() {
+  $('review').classList.toggle('primary', reviewOnly)
+  $('every').classList.toggle('primary', !reviewOnly)
+  const terms = Logic.normalize($('docFilter').value).split(' ').filter(Boolean)
+  const found = []
+  let pendingCount = 0
+  for (const para of order) {
+    const list = refs.get(para)
+    if (!list) continue
+    for (const r of list) {
+      if (reviewOnly && !r.pending) continue
+      if (terms.length) {
+        r.filterText ??= Logic.normalize([r.ref, r.label, r.origin, r.snippet?.before, r.snippet?.after].join(' '))
+        if (!terms.every(term => r.filterText.includes(term))) continue
+      }
+      if (r.pending) pendingCount++
+      found.push(r)
+    }
+  }
+  $('count').textContent = found.length + ' מראי מקומות · ' + pendingCount + ' לבדיקה'
+  // Keep already rendered rows when an edit only affects off-screen matches.
+  drawDoc.rows = found
+  const visible = $('hits').querySelectorAll('.item')
+  if (visible.length && found.length === drawDoc.total && [...visible].every((el, i) => el.hit === found[i])) return
+  drawDoc.total = found.length
+  const main = document.querySelector('main')
+  const top = main.scrollTop
+  pages(
+    $('hits'),
+    () => drawDoc.rows,
+    r => {
+      const para = r.mark.para
+      const jump = btn('מעבר', () =>
+        stillCurrent(para, r) ? ktavya.doc.goto(para, r.start) : notify('החיבור השתנה. המתינו לסיום הסריקה.')
+      )
+      jump.title = 'מעבר להפניה בחיבור'
+      const link = item(hitTitle(r), () => openDocumentHit(para, r))
+      link.hit = r
+      link.classList.toggle('pending', !!r.pending)
+      if (r.snippet) {
+        const { before, match, after } = r.snippet
+        const excerpt = el('small', { className: 'surrounding', dir: 'rtl' })
+        if (r.origin) excerpt.append(el('b', {}, r.origin + ' · '))
+        excerpt.append(before, el('mark', {}, match), after)
+        link.append(excerpt)
+      }
+      const entry = row(link, jump)
+      const preview = el('small', { className: 'preview', hidden: true })
+      entry.append(preview)
+      let hoverTimer,
+        token = 0
+      link.onfocus = link.onmouseenter = () => {
+        const key = ++token
+        clearTimeout(hoverTimer)
+        hoverTimer = setTimeout(async () => {
+          if (r.pending || state.tab !== 'doc' || !entry.isConnected) return
+          try {
+            const page = await helper('open', { book: r.book, line: r.line })
+            const at = page?.lines?.find(l => l.index === page.focus)
+            const line = at?.ref ? at : page?.lines?.find(l => l.index > page.focus && l.ref) || at
+            if (key === token && line?.html && entry.isConnected) {
+              preview.textContent = (at?.ref ? '' : 'תחילת החלק · ') + plainText(line.html).slice(0, 300)
+              preview.hidden = false
+            }
+          } catch {
+            /* opening the reference explicitly reports the error */
+          }
+        }, 420)
+      }
+      link.onblur = link.onmouseleave = () => {
+        clearTimeout(hoverTimer)
+        token++
+        preview.hidden = true
+      }
+      return entry
+    }
+  )
+  main.scrollTop = top
+}
+$('docFilter').oninput = drawDoc
+$('scan').onclick = requestFull
+ktavya.on('change', ch => {
+  if (!state.live) {
+    if (refs.size || working || manual || order.length) {
+      resetScan()
+      $('count').textContent = 'החיבור השתנה. לחצו על ״סריקה מלאה״.'
+    }
+    return
+  }
+  queueScan(!!ch.all, false, ch.paragraphs || [])
+})
+ktavya.on(
+  'mark',
+  run(async ({ id }) => {
+    const k = String(id),
+      i = k.lastIndexOf('|'),
+      key = k.slice(0, i)
+    const r = refs.get(key)?.find(r => r.mark.id === id)
+    if (!r) return
+    ktavya.ui.openPane()
+    if (!stillCurrent(key, r)) return notify('החיבור השתנה. המתינו לסיום הסריקה.')
+    await openDocumentHit(key, r)
+  })
+)
+ktavya.on(
+  'command',
+  run(async ({ id }) => {
+    if (id === 'rescan') {
+      ktavya.ui.openPane()
+      tab('doc')
+      return requestFull()
+    }
+    ktavya.ui.openPane()
+    if (id === 'open-here') return fromCursor()
+    if (id === 'search') {
+      home()
+      $('q').focus()
+    }
+  })
+)
+async function connect() {
+  connecting = true
+  ready = false
+  resetScan()
+  next()
+  state.listing = state.resume = null
+  state.links = null
+  await writeMarks(() => ktavya.marks.clear()).catch(() => {})
+  $('badge').textContent = 'בודק חיבור…'
+  $('details').textContent = ''
+  $('badge').classList.remove('ok')
+  try {
+    await helper('config', { dbPath: state.db })
+    const status = await helper('status')
+    state.bookCount = status.books.toLocaleString('he-IL')
+    state.links = status.links
+    $('status').textContent = state.bookCount + ' ספרים · ' + (status.db || state.db || 'אוצריא')
+    $('details').textContent = [
+      status.manual ? 'בחירה ידנית' : 'זיהוי אוטומטי',
+      'קריאה בלבד',
+      status.compressed ? 'טקסט בטבלה נפרדת' : 'טקסט בשורות',
+      status.indexed ? 'מפתח הפניות זמין' : 'חסר מפתח הפניות. החיפוש עשוי להיות חלקי.',
+      !status.contents ? 'חסר תוכן עניינים.' : '',
+      !status.links ? 'חסרות טבלאות קישור למפרשים.' : ''
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    $('badge').textContent = 'אוצריא מחוברת · ' + state.bookCount + ' ספרים'
+    $('badge').classList.add('ok')
+    $('badge').title = $('status').textContent
+    ready = true
+    if ($('connectionHint')) $('connectionHint').replaceWith(connectionHint())
+    if (state.live) queueScan(true, true)
+  } catch (e) {
+    ready = false
+    $('badge').textContent = 'סריקה בלבד'
+    $('badge').title = 'ההפניות עדיין לא אומתו מול ספרייה'
+    $('status').textContent = reason(e)
+
+    if (state.tab !== 'settings')
+      showRead(
+        hint(reason(e), true),
+        row(
+          btn(
+            'בחירת seforim.db',
+            () => {
+              tab('settings')
+              $('pick').click()
+            },
+            'primary'
+          ),
+          btn('הדבקת נתיב', () => {
+            tab('settings')
+            $('db').focus()
+          }),
+          btn('הגדרות', () => tab('settings'))
+        )
+      )
+    if (state.live) queueScan(true, true)
+    throw e
+  } finally {
+    connecting = false
+  }
+}
+$('db').onkeydown = e => {
+  if (e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault()
+    $('save').click()
+  }
+}
+$('pick').onclick = run(async () => {
+  $('pick').disabled = true
+  try {
+    const path = await helper('pick')
+    if (path && state.tab === 'settings') {
+      $('db').value = path
+      await $('save').onclick()
+    }
+  } finally {
+    $('pick').disabled = false
+  }
+})
+$('auto').onclick = () => {
+  $('db').value = ''
+  $('save').click()
+}
+$('save').onclick = run(async () => {
+  if ($('save').disabled) return
+  $('save').disabled = $('auto').disabled = $('pick').disabled = true
+  $('dbError').hidden = true
+  const before = {
+    db: state.db,
+    history: state.history,
+    vowels: state.vowels,
+    recent: state.recent,
+    ready
+  }
+  try {
+    state.db = $('db').value.trim()
+    state.history = $('history').checked
+    state.vowels = $('vowels').checked
+    if (!state.history) state.recent = []
+    state.current = null
+    clearPick()
+    $('read').replaceChildren()
+    await connect()
+    await Promise.all(
+      Object.entries({
+        dbPath: state.db,
+        history: state.history,
+        vowels: state.vowels,
+        recent: state.recent
+      }).map(([k, v]) => ktavya.settings.set(k, v))
+    )
+    const retry = state.retryQuery
+    state.retryQuery = ''
+    if (retry) await search(retry)
+    else home()
+    notify('הספרייה חוברה · ' + state.bookCount + ' ספרים')
+  } catch (e) {
+    if (!ready && before.ready) {
+      state.db = before.db
+      state.history = before.history
+      state.vowels = before.vowels
+      state.recent = before.recent
+      $('history').checked = state.history
+      $('vowels').checked = state.vowels
+      await connect()
+      $('dbError').textContent = reason(e) + ' החיבור הקודם נשמר.'
+      $('dbError').hidden = false
+    }
+    throw e
+  } finally {
+    $('save').disabled = $('auto').disabled = $('pick').disabled = false
+  }
+})
+// The display of vowels needs no new connection to the library, so it changes at once.
+$('vowels').onchange = run(async () => {
+  state.vowels = $('vowels').checked
+  await ktavya.settings.set('vowels', state.vowels)
+  if (state.current) drawPage(state.current)
+})
+function applyQuickInsert(enabled) {
+  state.quickInsert = enabled
+  $('quickInsert').checked = enabled
+}
+$('quickInsert').onchange = run(async () => {
+  const checkbox = $('quickInsert')
+  const enabled = checkbox.checked
+  checkbox.disabled = true
+  try {
+    await ktavya.settings.set('quickInsert', enabled)
+    applyQuickInsert(enabled)
+    notify(enabled ? 'לחיצה כפולה תוסיף מקטע שלם' : 'הוספה בלחיצה כפולה כובתה')
+  } catch (error) {
+    checkbox.checked = state.quickInsert
+    throw error
+  } finally {
+    checkbox.disabled = false
+  }
+})
+$('mode').onchange = run(async () => {
+  const select = $('mode'),
+    mode = select.value
+  if (mode === state.mode || !Object.hasOwn(modes, mode)) return
+  select.disabled = true
+  try {
+    await ktavya.settings.set('scanMode', mode)
+    state.mode = mode
+    resetScan()
+    await writeMarks(() => ktavya.marks.clear())
+    if (state.live && !connecting) queueScan(true, true)
+    notify('מצב הזיהוי נשמר')
+  } finally {
+    select.disabled = false
+    showMode()
+  }
+})
+async function init() {
+  const keys = [
+    'dbPath',
+    'live',
+    'scanMode',
+    'pins',
+    'recent',
+    'history',
+    'vowels',
+    'size',
+    'format',
+    'dest',
+    'plain',
+    'quickInsert'
+  ]
+  const s = Object.fromEntries(await Promise.all(keys.map(async k => [k, await ktavya.settings.get(k)])))
+  state.mode = Object.hasOwn(modes, s.scanMode) ? s.scanMode : s.live === false ? 'eco' : 'balanced'
+  showMode()
+  applyQuickInsert(s.quickInsert === true)
+  state.db = $('db').value = s.dbPath || ''
+  state.history = $('history').checked = !!s.history
+  state.vowels = $('vowels').checked = s.vowels !== false
+  state.pins = Array.isArray(s.pins) ? s.pins : []
+  state.recent = state.history && Array.isArray(s.recent) ? s.recent : []
+  state.dest = s.dest || ''
+  $('plain').checked = !!s.plain
+  $('format').value = s.format || 'both'
+  drawChoice()
+  state.size = Number(s.size) || 18
+  size(0)
+  home()
+  await systems().catch(() => {})
+  try {
+    await connect()
+  } catch (e) {
+    if (!state.db) return
+    const old = state.db
+    state.db = ''
+    try {
+      await connect()
+      $('db').value = ''
+      $('status').textContent = 'הנתיב ששמרתם אינו זמין. נמצא מאגר חלופי בזיהוי אוטומטי. ' + $('status').textContent
+      tab('settings')
+    } catch {
+      state.db = old
+      $('status').textContent = reason(e)
+    }
+  }
+}
+run(async () => { await init(); await search(examples[0]) })()
+
+</script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "otzaria",
+  "name": "מקורות מאוצריא · רושם",
+  "version": "0.8",
+  "api": 2,
+  "author": "רושם · שילוב רושם 0.4 וכתביא מקורות 1.2",
+  "description": "מזהה מראי מקומות בחיבור ופותח את לשון המקור והמפרשים מתוך המאגר של אוצריא שבמחשב. המאגר נקרא בלבד.",
+  "permissions": ["read", "edit", "mark", "helper"],
+  "helper": "helper.exe",
+  "background": true,
+  "main": "index.html",
+  "pane": { "title": "מקורות" },
+  "commands": [
+    { "id": "open-here", "name": "פתיחת המקור שליד הסמן", "icon": "icon.svg", "key": "Mod-Alt-o" },
+    { "id": "search", "name": "חיפוש מקור באוצריא", "icon": "⌕", "ribbon": false },
+    { "id": "rescan", "name": "סימון מחדש של המקורות בחיבור", "icon": "↻", "ribbon": false }
+  ]
+}

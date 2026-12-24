@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>רושם · מקורות מאוצריא 0.8</title>
+    <style>
+      /* PLUGIN */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: block;
+        background: #edf3f9;
+        color: #183251;
+        font:
+          15px/1.55 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      .layout {
+        max-width: 1180px;
+        padding: 22px;
+        display: grid;
+        grid-template-columns: 1fr minmax(346px, 38%);
+        gap: 18px;
+        margin: auto;
+        height: 100dvh;
+        min-height: 590px;
+      }
+      .pane,
+      .desk {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 14px #243b5710;
+        border: 1px solid #cfdeee;
+      }
+      .pane {
+        position: relative;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .pane #toast {
+        position: absolute;
+        bottom: 62px;
+      }
+      .desk {
+        padding: clamp(16px, 3vw, 38px);
+        overflow: auto;
+      }
+      .demoTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .demoTop b {
+        font-weight: 600;
+        color: #1556ae;
+        letter-spacing: 0.3px;
+      }
+      .demoTop span {
+        font-size: 13px;
+        color: #576b82;
+      }
+      .desk h1 {
+        font-size: clamp(24px, 2.3vw, 34px);
+        line-height: 1.25;
+        margin: 22px 0 7px;
+        letter-spacing: -0.7px;
+      }
+      .desk p {
+        margin: 0 0 16px;
+        color: #456080;
+      }
+      .desk h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      #choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      #choices button {
+        color: #1556ae;
+        padding: 5px 13px;
+        background: #eff6ff;
+        font-size: 14px;
+        border-color: #d2e1ef;
+      }
+      #choices button:hover {
+        border-color: var(--blue);
+      }
+      .paperTop {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 1px solid var(--edge);
+        padding: 14px 0 9px;
+      }
+      .paperTop button {
+        padding: 2px 6px;
+        font-size: 12px;
+      }
+      .desk textarea {
+        width: 100%;
+        min-height: 156px;
+        flex: auto;
+        border: 1px solid #cfdeee;
+        border-radius: 6px;
+        font:
+          20px/1.68 David,
+          'Times New Roman',
+          serif;
+        padding: 15px;
+        color: #183251;
+        resize: none;
+        background: #fdfdfb;
+      }
+      .desk .tip {
+        margin: 14px 0 0;
+        font-size: 14px;
+      }
+      .tip b {
+        color: #104486;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          min-height: 0;
+          height: auto;
+          padding: 8px;
+        }
+        .pane {
+          order: -1;
+          height: 68dvh;
+          min-height: 400px;
+        }
+        .desk {
+          overflow: visible;
+        }
+        .desk h1 {
+          margin-top: 10px;
+        }
+        .desk textarea {
+          min-height: 205px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="desk">
+        <div class="demoTop"><b>רושם · מקורות מאוצריא</b><span>הדגמה מקומית · 0.8</span></div>
+        <h1>מהמקור אל החיבור</h1>
+        <p>
+          בחרו קטע בחלונית או סמנו בו כמה מילים. לחצו על ״הוספה״ כדי לראות את הציטוט בטיוטה. אפשר לעבור בין שלוש
+          דוגמאות.
+        </p>
+        <div id="choices"></div>
+        <div class="paperTop">
+          <h2>טיוטה להתנסות</h2>
+          <button id="resetDraft">איפוס הטיוטה</button>
+        </div>
+        <textarea id="draft" aria-label="טיוטה להתנסות" spellcheck="false">
+בפתיחת החיבור נזכר שבת כג. בהמשך נבדוק את ההפניה עירובין כד. ונחזור למקור הראשון.
+
+בסיום נזכר שוב שבת כג. לצד ההפניה יוד כג.
+
+כאן יופיע הציטוט שבחרתם. </textarea>
+        <p class="tip">
+          <b>קריאה</b> מרחיבה את שטח העיון. לחצו על ״חזרה״ או על Esc כדי לשוב לחיפוש. בחרו ״לסמן״ כדי לשנות את היעד
+          לביאור.
+        </p>
+        <p class="tip">הטקסטים מלאכותיים. ההדגמה פועלת ללא חיבור למאגר או לעורך, והשינויים נמחקים בסגירה.</p>
+      </div>
+      <div class="pane"><!-- PANEL --></div>
+    </div>
+    <!-- SCRIPTS -->
+  </body>
+</html>

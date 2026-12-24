@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>מקורות מאוצריא</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row top">
+        <form id="find" class="row grow">
+          <input
+            class="grow"
+            type="search"
+            id="q"
+            autocomplete="off"
+            maxlength="2500"
+            placeholder="ספר או מראה מקום"
+            aria-label="חיפוש ספר או מראה מקום"
+          />
+          <button class="startSearch" title="חיפוש · Enter" aria-label="חיפוש"><span class="magnifier"></span></button>
+        </form>
+        <button id="here" title="פתיחת המקור שליד הסמן בחיבור · Ctrl+Alt+O">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+            <circle cx="12" cy="12" r="1" /></svg
+          >מהסמן
+        </button>
+        <button id="opts" title="הגדרות וחיבור לאוצריא" aria-label="הגדרות וחיבור לאוצריא">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h3m5 0h10M3 12h11m5 0h2M3 18h3m5 0h10" />
+            <circle cx="8.5" cy="6" r="2.4" />
+            <circle cx="16.5" cy="12" r="2.4" />
+            <circle cx="8.5" cy="18" r="2.4" />
+          </svg>
+        </button>
+      </div>
+      <nav class="row" aria-label="חלונית מקורות">
+        <button data-tab="read">עיון</button>
+        <button data-tab="books">ספרים</button>
+        <button data-tab="doc" title="מראי מקומות בחיבור">בחיבור</button>
+        <button data-tab="pins">שמורים</button>
+        <div class="typeTools" role="group" aria-label="גודל הכתב">
+          <button id="smaller" title="הקטנת הכתב" aria-label="הקטנת הכתב">א−</button>
+          <button id="larger" title="הגדלת הכתב" aria-label="הגדלת הכתב">א+</button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="read"></section>
+      <section id="books" hidden>
+        <div class="row">
+          <button id="catalog">כל הספרים</button
+          ><input id="filter" class="grow" type="search" placeholder="סינון לפי שם" aria-label="סינון" />
+        </div>
+        <div id="results"></div>
+      </section>
+      <section id="doc" hidden>
+        <div class="row"><strong class="grow" id="count"></strong><button id="scan">סריקה מלאה</button></div>
+        <small id="scanInfo" role="status"></small>
+        <input type="search" id="docFilter" placeholder="סינון לפי הפניה או מילים מהחיבור" aria-label="סינון הפניות" />
+        <div class="row"><button id="review">רק הפניות לבדיקה</button><button id="every">הכול</button></div>
+        <div id="hits"></div>
+      </section>
+      <section id="pins" hidden>
+        <h2>מקורות שמורים</h2>
+        <div id="saved"></div>
+        <h2>נפתחו לאחרונה</h2>
+        <button id="forget">ניקוי הרשימה</button>
+        <div id="recent"></div>
+      </section>
+      <section id="settings" hidden>
+        <div class="row">
+          <h2 class="grow">הגדרות מקורות</h2>
+          <button id="backRead">חזרה לעיון</button>
+        </div>
+        <button id="badge" title="פרטי החיבור">בודק חיבור…</button>
+        <div class="quick-option">
+          <label for="mode">זיהוי מראי מקומות בזמן הכתיבה</label>
+          <select id="mode" aria-describedby="modeInfo">
+            <option value="eco">חסכוני · ידני בלבד</option>
+            <option value="balanced" selected>מאוזן · ברירת המחדל</option>
+            <option value="advanced">מתקדם · זיהוי מלא</option>
+          </select>
+          <small id="modeInfo"></small>
+          <small>המצב נשמר מיד. החיפוש הידני והכפתור ״סריקה מלאה״ משתמשים תמיד בזיהוי המתקדם.</small>
+        </div>
+        <div class="quick-option">
+          <label class="check"
+            ><input type="checkbox" id="quickInsert" aria-describedby="quickInfo" />הוספת מקטע בלחיצה כפולה</label
+          >
+          <small id="quickInfo"
+            >לחיצה כפולה על מקטע במקור או בפירוש תוסיף את כולו לפי סוג הציטוט והיעד שנבחרו. השינוי נשמר מיד.</small
+          >
+        </div>
+        <h2>ספריית אוצריא</h2>
+        <label for="db">קובץ seforim.db או תיקיית אוצריא</label> <button id="pick">בחירת קובץ במחשב</button
+        ><input id="db" dir="ltr" placeholder="זיהוי אוטומטי" />
+        <small>אפשר להדביק נתיב מסייר הקבצים וללחוץ Enter. אם הבדיקה נכשלת החיבור הקודם נשמר.</small>
+        <p id="dbError" role="alert" hidden></p>
+
+        <label class="check"><input type="checkbox" id="history" />שמירת 20 המקורות האחרונים במחשב</label>
+        <label class="check"><input type="checkbox" id="vowels" />הצגת ניקוד במקור (משתנה מיד)</label>
+        <div class="row">
+          <button id="save" class="primary">שמירה ובדיקת חיבור</button><button id="auto">זיהוי אוטומטי</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p id="details" class="hint"></p>
+        <h2>אודות התוסף</h2>
+        <p class="hint">רושם · מקורות מאוצריא 0.8 · © 2026 רושם</p>
+        <p class="hint" id="credit" dir="ltr">Powered by the technologies that drive Zayit — https://zayitapp.com/</p>
+        <p class="hint">
+          תוכנה חופשית ברישיון GNU AGPL 3 עם תנאים נוספים, ללא אחריות. הרישיון המלא נמצא בקובץ LICENSE.txt שבתיקיית
+          התוסף, וקוד המקור בכתובת <bdi dir="ltr">github.com/yya-star/roshem-otzaria</bdi>.
+        </p>
+      </section>
+    </main>
+    <footer hidden id="actions">
+      <div class="summary">
+        <button id="reviewQuote" aria-expanded="false" aria-controls="excerpt" title="בדיקת הציטוט לפני הוספה">
+          <span id="part"></span><span id="citation" role="status"></span><span class="indicator">תצוגה</span>
+        </button>
+        <label class="check" title="העתקה והוספה בלי ניקוד וטעמים"><input id="plain" type="checkbox" />בלי ניקוד</label>
+      </div>
+      <div id="excerpt" hidden tabindex="0" aria-label="נוסח להוספה"></div>
+      <div id="choice" hidden>
+        <strong>מה לצטט</strong>
+        <div class="chips" data-for="format"></div>
+        <strong>לאן להוסיף</strong>
+        <div class="chips" data-for="dest"></div>
+      </div>
+      <select id="format" hidden>
+        <option value="both">ציטוט ומקור</option>
+        <option value="text">ציטוט בלבד</option>
+        <option value="ref">מראה מקום בלבד</option>
+      </select>
+      <select id="dest" hidden>
+        <option value="">במקום הסמן</option>
+      </select>
+      <div class="row acts">
+        <button id="how" aria-expanded="false" aria-controls="choice" title="בחירת סוג הציטוט">
+          <span id="howText"></span><span class="up" aria-hidden="true"></span>
+        </button>
+        <button id="where" aria-expanded="false" aria-controls="choice" title="יעד ההוספה">
+          <span id="whereText">לסמן</span><span class="up" aria-hidden="true"></span>
+        </button>
+        <button id="copy" disabled>העתקה</button>
+        <button id="insert" class="primary" disabled>הוספה</button>
+      </div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    <script src="sanitize.js"></script>
+    <script src="logic.js"></script>
+    <script src="lookup.js"></script>
+    <script src="comments.js"></script>
+    <script src="pane.js"></script>
+    <script src="scan.js"></script>
+  </body>
+</html>
